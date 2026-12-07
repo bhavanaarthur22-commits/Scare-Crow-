@@ -152,17 +152,24 @@ document.getElementById('speak').onclick=()=>{if(lastText)speakText(lastText);el
 document.getElementById('clear').onclick=()=>{lastText="";document.getElementById('title').textContent=copy[selectedLocale()].title;document.getElementById('result').textContent=copy[selectedLocale()].empty};
 function routeQuestion(){
  const q=document.getElementById('question').value.trim().toLowerCase();
- if(!q){setStatus("पहले अपनी समस्या लिखें।");return}
+ if(!q){setStatus(copy[selectedLocale()].note);return}
  let key="help";
- if(/battery|बैटरी|बइटरी/.test(q))key="battery";
- else if(/storage|स्टोरेज|जगह|मेमोरी/.test(q))key="storage";
- else if(/slow|धीमा|धीरे|सुस्त|धीरे चलत/.test(q))key="slow";
- else if(/wifi|वाई.?फाई|नेटवर्क/.test(q))key="wifi";
- else if(/virus|वायरस|सुरक्षा|security|सुरक्षा/.test(q))key="security";
- else if(/permission|अनुमति|परमिशन/.test(q))key="privacy";
- else if(/scam|धोखा|ठगी|फ्रॉड/.test(q))key="scam";
- else if(/clean|सफाई|फाइल हट/.test(q))key="clean";
- show(key);
+ const patterns=[
+  ["battery",/battery|बैटरी|बइटरी|चार्ज|charge|गरम होथे|जल्दी उतर/],
+  ["storage",/storage|स्टोरेज|जगह|मेमोरी|memory|space|फोटो भर गे|फाइल|file/],
+  ["slow",/slow|धीमा|धीरे|सुस्त|अटक|hang|लटक|रुक रुक|धीरे चलत|फोन नइ चलत/],
+  ["wifi",/wifi|wi-fi|वाई.?फाई|नेटवर्क|internet|इंटरनेट|नेट नइ|कनेक्शन/],
+  ["security",/virus|वायरस|सुरक्षा|security|सुरक्षित|hack|हैक|मैलवेयर|malware/],
+  ["privacy",/permission|अनुमति|परमिशन|camera|कैमरा|microphone|माइक्रोफोन|location|लोकेशन/],
+  ["scam",/scam|धोखा|ठगी|फ्रॉड|fraud|otp|ओटीपी|upi|यूपीआई|लिंक|link/],
+  ["clean",/clean|सफाई|फाइल हट|delete|डिलीट|कचरा|junk|जंक/]
+ ];
+ for(const [topic,pattern] of patterns){if(pattern.test(q)){key=topic;break}}
+ const item=getAdvice(key);
+ document.getElementById('title').textContent=item[0];
+ document.getElementById('result').textContent=item[1];
+ if(key==="help")setStatus("यह सवाल अभी मेरी मदद-सूची में नहीं है। कृपया सुरक्षा, बैटरी, स्टोरेज, वाई-फ़ाई या ऐप अनुमति के बारे में पूछें।");
+ speakText(item[1]);
 }
 document.getElementById('submit-question').onclick=routeQuestion;
 document.getElementById('question').addEventListener('keydown',e=>{if(e.key==="Enter")routeQuestion()});
