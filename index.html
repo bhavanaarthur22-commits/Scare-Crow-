@@ -146,7 +146,8 @@ function speakText(text){
 }
 function show(key){const item=getAdvice(key);document.getElementById('title').textContent=item[0];document.getElementById('result').textContent=item[1];speakText(item[1])}
 document.querySelectorAll('[data-key]').forEach(button=>button.addEventListener('click',()=>show(button.dataset.key)));
-lang.addEventListener('change',applyLanguage);\nlang.addEventListener('input',applyLanguage);
+lang.addEventListener('change',applyLanguage);
+lang.addEventListener('input',applyLanguage);
 document.getElementById('speak').onclick=()=>{if(lastText)speakText(lastText);else setStatus(copy[selectedLocale()].empty)};
 document.getElementById('clear').onclick=()=>{lastText="";document.getElementById('title').textContent=copy[selectedLocale()].title;document.getElementById('result').textContent=copy[selectedLocale()].empty};
 function routeQuestion(){
