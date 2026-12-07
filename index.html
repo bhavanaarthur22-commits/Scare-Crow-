@@ -1,45 +1,176 @@
 <!doctype html>
 <html lang="hi">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#12313b"><title>SCARE CROW – Mobile Doctor</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12313b">
+<meta name="description" content="बिजूका (SCARE CROW) — सुरक्षित मोबाइल उपयोग के लिए हिन्दी, अंग्रेज़ी और छत्तीसगढ़ी सहायता।">
+<title>बिजूका | SCARE CROW – Mobile Help</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f8f6;color:#17343b;font-family:system-ui,sans-serif}header{background:linear-gradient(135deg,#12313b,#087f8c);color:white;padding:22px 18px;border-radius:0 0 26px 26px}.head{display:flex;justify-content:space-between;gap:12px;align-items:center}.logo{font-size:25px;font-weight:900;letter-spacing:1px}.tag{font-size:13px;margin-top:5px}select{max-width:44%;padding:10px;border:0;border-radius:12px}main{max-width:760px;margin:auto;padding:18px}.mic{width:100%;padding:18px;border:0;border-radius:20px;background:#f4bb43;font-size:20px;font-weight:800;margin:15px 0}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.tile{background:white;border:1px solid #dbe9e5;border-radius:18px;padding:16px;text-align:left;min-height:112px;color:#17343b}.tile b{display:block;font-size:16px}.emoji{font-size:29px;display:block;margin-bottom:8px}.tile small{color:#637b80}.panel{background:white;border:1px solid #dbe9e5;border-radius:18px;padding:16px;margin-top:16px;line-height:1.55}.result{white-space:pre-wrap;font-size:14px}.action{border:0;border-radius:12px;padding:11px 15px;background:#087f8c;color:white;font-weight:700;margin:8px 6px 0 0}.foot{text-align:center;color:#60777d;font-size:13px;padding:22px}.founder{font-weight:800;color:#16434b}@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
-</style></head>
+*{box-sizing:border-box}body{margin:0;background:#f4f8f6;color:#17343b;font-family:system-ui,sans-serif}header{background:linear-gradient(135deg,#12313b,#087f8c);color:white;padding:22px 18px;border-radius:0 0 26px 26px}.head{display:flex;justify-content:space-between;gap:12px;align-items:center}.logo{font-size:25px;font-weight:900;letter-spacing:.5px}.hindi-name{font-size:19px;font-weight:800;margin-top:3px}.tag{font-size:13px;margin-top:5px}select{max-width:48%;padding:10px;border:0;border-radius:12px}main{max-width:760px;margin:auto;padding:18px}.mic,.primary{width:100%;padding:16px;border:0;border-radius:18px;background:#f4bb43;font-size:18px;font-weight:800;margin:12px 0;color:#17343b}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.tile{background:white;border:1px solid #dbe9e5;border-radius:18px;padding:16px;text-align:left;min-height:112px;color:#17343b}.tile b{display:block;font-size:16px}.emoji{font-size:29px;display:block;margin-bottom:8px}.tile small{color:#637b80}.panel{background:white;border:1px solid #dbe9e5;border-radius:18px;padding:16px;margin-top:16px;line-height:1.55}.result{white-space:pre-wrap;font-size:14px}.action{border:0;border-radius:12px;padding:11px 15px;background:#087f8c;color:white;font-weight:700;margin:8px 6px 0 0}.foot{text-align:center;color:#60777d;font-size:13px;padding:22px}.founder{font-weight:800;color:#16434b}input{width:100%;padding:13px;border:1px solid #b9ceca;border-radius:12px;font:inherit;margin:6px 0}.note{font-size:12px;color:#526b70}.status{font-size:13px;margin-top:14px;min-height:20px}@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
 <body>
-<header><div class="head"><div><div class="logo">🛡️ SCARE CROW</div><div class="tag">Your Smart Mobile Doctor · सबके लिए आसान मोबाइल डॉक्टर</div></div><select id="language" aria-label="Language"><option value="hi-IN">हिन्दी</option><option value="en-US">English</option><option value="hne-IN">छत्तीसगढ़ी*</option><option value="mr-IN">मराठी</option><option value="gu-IN">ગુજરાતી</option><option value="bn-IN">বাংলা</option><option value="bho-IN">भोजपुरी*</option><option value="pa-IN">ਪੰਜਾਬੀ</option><option value="ur-IN">اردو</option><option value="ta-IN">தமிழ்</option><option value="te-IN">తెలుగు</option><option value="kn-IN">ಕನ್ನಡ</option><option value="ml-IN">മലയാളം</option><option value="or-IN">ଓଡ଼ିଆ</option><option value="as-IN">অসমীয়া</option></select></div><div id="status" style="font-size:12px;margin-top:14px">माइक्रोफ़ोन दबाकर बोलें · Tap the microphone to speak</div></header>
-<main><h2 id="welcome">नमस्ते! अपने फोन की समस्या चुनें।</h2><p id="intro">बड़े चित्र वाले बटन दबाएँ या बोलकर बताइए।</p>
-<button class="mic" id="listen">🎙️ बोलकर बताइए / Speak</button>
-<div class="grid">
-<button class="tile" data-key="security"><span class="emoji">🛡️</span><b>सुरक्षा जाँच</b><small>Security guidance</small></button>
-<button class="tile" data-key="storage"><span class="emoji">🗂️</span><b>स्टोरेज</b><small>Storage help</small></button>
-<button class="tile" data-key="battery"><span class="emoji">🔋</span><b>बैटरी</b><small>Battery information</small></button>
-<button class="tile" data-key="slow"><span class="emoji">🚀</span><b>फोन धीमा है</b><small>Phone performance</small></button>
-<button class="tile" data-key="privacy"><span class="emoji">🔐</span><b>ऐप अनुमति</b><small>Privacy & permissions</small></button>
-<button class="tile" data-key="wifi"><span class="emoji">📶</span><b>वाई-फ़ाई</b><small>Network safety</small></button>
-<button class="tile" data-key="scam"><span class="emoji">⚠️</span><b>धोखाधड़ी संदेश</b><small>Scam awareness</small></button>
-<button class="tile" data-key="clean"><span class="emoji">🧹</span><b>सफाई में मदद</b><small>Safe cleanup guidance</small></button>
-<button class="tile" data-key="help"><span class="emoji">🤖</span><b>सहायक से पूछें</b><small>Ask the assistant</small></button>
-</div>
-<section class="panel" aria-live="polite"><b id="title">आपकी मदद यहाँ दिखाई देगी</b><p class="result" id="result">शुरू करने के लिए कोई विकल्प चुनें।</p><button class="action" id="speak">🔊 सुनें / Listen</button><button class="action" id="clear">साफ़ करें / Clear</button></section>
-<section class="panel"><b>ज़रूरी जानकारी / Important</b><p class="result">यह शुरुआती वेब प्रोटोटाइप Android के सभी ऐप्स या फाइलों को स्कैन अथवा वायरस हटाने का दावा नहीं करता। असली सुरक्षा जाँच के लिए Android Settings और Google Play Protect का उपयोग करें। कोई निजी फ़ाइल अपने-आप नहीं हटाई जाती।</p></section>
-<div class="foot"><div class="founder">Founder: Dr. Bhavana Arthur</div>Address: GPM, Chhattisgarh, India<br>© SCARE CROW</div></main>
+<header>
+ <div class="head">
+  <div><div class="logo">🛡️ SCARE CROW</div><div class="hindi-name">बिजूका</div><div class="tag" id="tagline">आपका स्मार्ट मोबाइल सहायता साथी</div></div>
+  <select id="language" aria-label="भाषा चुनें">
+   <option value="hi-IN">हिन्दी</option><option value="en-US">English</option><option value="hne-IN">छत्तीसगढ़ी</option>
+   <option value="mr-IN">मराठी (जल्द)</option><option value="gu-IN">ગુજરાતી (जल्द)</option><option value="bn-IN">বাংলা (जल्द)</option><option value="bho-IN">भोजपुरी (जल्द)</option><option value="pa-IN">ਪੰਜਾਬੀ (जल्द)</option><option value="ur-IN">اردو (जल्द)</option><option value="ta-IN">தமிழ் (जल्द)</option><option value="te-IN">తెలుగు (जल्द)</option><option value="kn-IN">ಕನ್ನಡ (जल्द)</option><option value="ml-IN">മലയാളം (जल्द)</option><option value="or-IN">ଓଡ଼ିଆ (जल्द)</option><option value="as-IN">অসমীয়া (जल्द)</option>
+  </select>
+ </div>
+ <div id="status" class="status" aria-live="polite">माइक्रोफ़ोन दबाकर बोलें।</div>
+</header>
+<main>
+ <h2 id="welcome">नमस्ते! अपने फोन की समस्या चुनें।</h2>
+ <p id="intro">कोई विकल्प चुनें या नीचे अपनी समस्या लिखें।</p>
+ <button class="mic" id="listen">🎙️ बोलकर बताइए</button>
+ <div class="grid">
+  <button class="tile" data-key="security"><span class="emoji">🛡️</span><b data-label="security">सुरक्षा मार्गदर्शन</b><small>Security</small></button>
+  <button class="tile" data-key="storage"><span class="emoji">🗂️</span><b data-label="storage">स्टोरेज सहायता</b><small>Storage</small></button>
+  <button class="tile" data-key="battery"><span class="emoji">🔋</span><b data-label="battery">बैटरी जानकारी</b><small>Battery</small></button>
+  <button class="tile" data-key="slow"><span class="emoji">🚀</span><b data-label="slow">फोन धीमा है</b><small>Slow phone</small></button>
+  <button class="tile" data-key="privacy"><span class="emoji">🔐</span><b data-label="privacy">ऐप अनुमति</b><small>Permissions</small></button>
+  <button class="tile" data-key="wifi"><span class="emoji">📶</span><b data-label="wifi">वाई-फ़ाई सुरक्षा</b><small>Wi-Fi</small></button>
+  <button class="tile" data-key="scam"><span class="emoji">⚠️</span><b data-label="scam">धोखाधड़ी संदेश</b><small>Scam awareness</small></button>
+  <button class="tile" data-key="clean"><span class="emoji">🧹</span><b data-label="clean">सुरक्षित सफाई</b><small>Safe cleanup</small></button>
+  <button class="tile" data-key="help"><span class="emoji">🤖</span><b data-label="help">सहायक से पूछें</b><small>Ask for help</small></button>
+ </div>
+ <section class="panel">
+  <b id="input-label">अपनी समस्या लिखें</b>
+  <input id="question" type="text" autocomplete="off" placeholder="जैसे: मोर फोन धीमा चलत हे">
+  <button class="action" id="submit-question">जवाब खोजें</button>
+  <p class="note" id="input-note">यदि चुनी हुई भाषा में बोलने की सुविधा आपके फोन में उपलब्ध नहीं है, तो यहाँ लिखकर पूछ सकते हैं।</p>
+ </section>
+ <section class="panel" aria-live="polite">
+  <b id="title">आपकी मदद यहाँ दिखाई देगी</b>
+  <p class="result" id="result">शुरू करने के लिए कोई विकल्प चुनें।</p>
+  <button class="action" id="speak">🔊 सुनें</button><button class="action" id="clear">साफ़ करें</button>
+ </section>
+ <section class="panel">
+  <b id="important-title">ज़रूरी जानकारी</b>
+  <p class="result" id="important">यह वेबसाइट फोन का असली वायरस स्कैन नहीं करती, बैटरी हेल्थ नहीं पढ़ती और आपकी फाइलें अपने-आप नहीं हटाती। वास्तविक सुरक्षा जाँच के लिए Android Settings और Google Play Protect का उपयोग करें।</p>
+ </section>
+ <div class="foot"><div class="founder">Founder: Dr. Bhavana Arthur</div>GPM, Chhattisgarh, India<br>© SCARE CROW · बिजूका</div>
+</main>
 <script>
-const data={
-security:['सुरक्षा मार्गदर्शन','यह ऐप पूरे फोन का वायरस स्कैन नहीं कर सकता। Google Play Store में Play Protect खोलकर Scan चलाएँ। अनजान स्रोत से ऐप इंस्टॉल न करें।'],
-storage:['स्टोरेज सहायता','Android Settings → Storage खोलें। केवल पहचानी हुई अनावश्यक फ़ाइलें हटाएँ और फोटो-दस्तावेज़ का बैकअप रखें।'],
-battery:['बैटरी जानकारी','Android Settings → Battery में बैटरी उपयोग देखें। यह वेब ऐप बैटरी की वास्तविक हेल्थ नहीं पढ़ सकता।'],
-slow:['फोन तेज़ रखने के उपाय','फोन रीस्टार्ट करें, स्टोरेज खाली होने की जाँच करें और अनावश्यक ऐप्स को Android Settings से हटाएँ। अनजान क्लीनर ऐप न डाउनलोड करें।'],
-privacy:['ऐप अनुमति जाँच','Android Settings → Apps → ऐप चुनें → Permissions खोलें। कैमरा, माइक्रोफ़ोन और लोकेशन की अनुमति केवल जरूरत होने पर दें।'],
-wifi:['वाई-फ़ाई सुरक्षा','सार्वजनिक वाई-फ़ाई पर बैंकिंग से बचें। OTP या पासवर्ड किसी को न दें और अनजान नेटवर्क से अपने-आप कनेक्ट न हों।'],
-scam:['धोखाधड़ी से सावधान','OTP, UPI PIN, पासवर्ड या स्क्रीन शेयरिंग किसी को न दें। संदिग्ध लिंक न खोलें।'],
-clean:['सुरक्षित सफाई','Settings → Storage में जगह देखें। केवल पहचानी हुई फाइलें हटाएँ। ऐप निजी फाइलें अपने-आप नहीं हटाएगा।'],
-help:['मैं आपकी मदद के लिए तैयार हूँ','माइक्रोफ़ोन दबाकर समस्या बताइए या ऊपर दिए विकल्पों में से चुनिए।']
+const copy={
+"hi-IN":{
+tag:"आपका स्मार्ट मोबाइल सहायता साथी",welcome:"नमस्ते! अपने फोन की समस्या चुनें।",intro:"कोई विकल्प चुनें या नीचे अपनी समस्या लिखें।",listen:"🎙️ बोलकर बताइए",input:"अपनी समस्या लिखें",placeholder:"जैसे: मेरा फोन धीमा चल रहा है",submit:"जवाब खोजें",note:"यदि चुनी हुई भाषा में बोलने की सुविधा आपके फोन में उपलब्ध नहीं है, तो यहाँ लिखकर पूछ सकते हैं।",title:"आपकी मदद यहाँ दिखाई देगी",empty:"शुरू करने के लिए कोई विकल्प चुनें।",speak:"🔊 सुनें",clear:"साफ़ करें",importantTitle:"ज़रूरी जानकारी",important:"यह वेबसाइट फोन का असली वायरस स्कैन नहीं करती, बैटरी हेल्थ नहीं पढ़ती और आपकी फाइलें अपने-आप नहीं हटाती। वास्तविक सुरक्षा जाँच के लिए Android Settings और Google Play Protect का उपयोग करें।",status:"माइक्रोफ़ोन दबाकर बोलें।",labels:{security:"सुरक्षा मार्गदर्शन",storage:"स्टोरेज सहायता",battery:"बैटरी जानकारी",slow:"फोन धीमा है",privacy:"ऐप अनुमति",wifi:"वाई-फ़ाई सुरक्षा",scam:"धोखाधड़ी संदेश",clean:"सुरक्षित सफाई",help:"सहायक से पूछें"}
+},
+"en-US":{
+tag:"Your smart mobile help companion",welcome:"Hello! Choose the phone issue you need help with.",intro:"Choose a topic or type your question below.",listen:"🎙️ Speak your question",input:"Type your question",placeholder:"For example: My phone is running slowly",submit:"Find help",note:"If speech is unavailable in your selected language, you can type your question here.",title:"Your help will appear here",empty:"Choose a topic to get started.",speak:"🔊 Listen",clear:"Clear",importantTitle:"Important information",important:"This website does not perform a real virus scan, read battery health, or delete your files. Use Android Settings and Google Play Protect for actual device security checks.",status:"Tap the microphone to speak.",labels:{security:"Security guidance",storage:"Storage help",battery:"Battery information",slow:"Phone is slow",privacy:"App permissions",wifi:"Wi-Fi safety",scam:"Scam messages",clean:"Safe cleanup",help:"Ask the assistant"}
+},
+"hne-IN":{
+tag:"तुमर मोबाइल बर मददगार साथी",welcome:"जय जोहार! अपन फोन के दिक्कत चुनव।",intro:"कोनो विकल्प चुनव या अपन समस्या नीचे लिखव।",listen:"🎙️ बोल के बतावव",input:"अपन समस्या लिखव",placeholder:"जइसे: मोर फोन धीरे चलत हे",submit:"मदद खोजव",note:"अगर तुमर फोन मं छत्तीसगढ़ी आवाज नइ मिलय, त इहाँ लिख के पूछ सकथव।",title:"इहाँ तुमला मदद मिलही",empty:"सुरू करे बर एक ठन विकल्प चुनव।",speak:"🔊 सुनव",clear:"साफ करव",importantTitle:"जरूरी बात",important:"ये वेबसाइट फोन के असली वायरस जांच नइ करय, बैटरी के असली हालत नइ पढ़य अउ तुमर फाइल अपने आप नइ मिटाय। फोन के सुरक्षा जांच बर Android Settings अउ Google Play Protect के उपयोग करव।",status:"माइक्रोफोन दबा के बोलव।",labels:{security:"फोन सुरक्षा",storage:"स्टोरेज के मदद",battery:"बैटरी के जानकारी",slow:"फोन धीरे चलत हे",privacy:"ऐप के अनुमति",wifi:"वाई-फाई सुरक्षा",scam:"ठगी वाले संदेश",clean:"सुरक्षित सफाई",help:"मदद मांगव"}
+}};
+const advice={
+"hi-IN":{
+security:["सुरक्षा मार्गदर्शन","यह वेबसाइट पूरे फोन का वायरस स्कैन नहीं कर सकती। Google Play Store में Play Protect खोलकर Scan चलाएँ। अनजान स्रोत से ऐप इंस्टॉल न करें।"],
+storage:["स्टोरेज सहायता","Android Settings → Storage खोलें। केवल पहचानी हुई अनावश्यक फ़ाइलें हटाएँ और फोटो-दस्तावेज़ का बैकअप रखें।"],
+battery:["बैटरी जानकारी","Android Settings → Battery में बैटरी उपयोग देखें। यह वेबसाइट बैटरी की वास्तविक हेल्थ नहीं पढ़ सकती।"],
+slow:["फोन तेज़ रखने के उपाय","फोन रीस्टार्ट करें, स्टोरेज खाली होने की जाँच करें और अनावश्यक ऐप्स को Android Settings से हटाएँ। अनजान क्लीनर ऐप न डाउनलोड करें।"],
+privacy:["ऐप अनुमति जाँच","Android Settings → Apps → ऐप चुनें → Permissions खोलें। कैमरा, माइक्रोफ़ोन और लोकेशन की अनुमति केवल जरूरत होने पर दें।"],
+wifi:["वाई-फ़ाई सुरक्षा","सार्वजनिक वाई-फ़ाई पर बैंकिंग से बचें। OTP या पासवर्ड किसी को न दें और अनजान नेटवर्क से अपने-आप कनेक्ट न हों।"],
+scam:["धोखाधड़ी से सावधान","OTP, UPI PIN, पासवर्ड या स्क्रीन शेयरिंग किसी को न दें। संदिग्ध लिंक न खोलें।"],
+clean:["सुरक्षित सफाई","Settings → Storage में जगह देखें। केवल पहचानी हुई फाइलें हटाएँ। यह वेबसाइट निजी फाइलें अपने-आप नहीं हटाती।"],
+help:["मैं आपकी मदद के लिए तैयार हूँ","ऊपर दिए विकल्पों में से चुनें या अपनी समस्या लिखें।"]
+},
+"en-US":{
+security:["Security guidance","This website cannot scan your whole phone for viruses. Open Google Play Store → Play Protect and run a scan. Avoid installing apps from unknown sources."],
+storage:["Storage help","Open Android Settings → Storage. Delete only files you recognize and keep backups of important photos and documents."],
+battery:["Battery information","Check Android Settings → Battery for usage details. This website cannot read your battery's actual health."],
+slow:["Improve phone performance","Restart your phone, check available storage, and uninstall apps you no longer need through Android Settings. Avoid unknown cleaner apps."],
+privacy:["App permission check","Open Android Settings → Apps → choose an app → Permissions. Allow camera, microphone, and location only when needed."],
+wifi:["Wi-Fi safety","Avoid banking on public Wi-Fi. Never share an OTP or password, and do not auto-connect to unknown networks."],
+scam:["Avoid scams","Never share your OTP, UPI PIN, password, or screen access. Do not open suspicious links."],
+clean:["Safe cleanup","Check Settings → Storage. Delete only files you recognize. This website never deletes private files automatically."],
+help:["I am ready to help","Choose one of the topics above or type your question."]
+},
+"hne-IN":{
+security:["फोन के सुरक्षा","ये वेबसाइट पूरा फोन के वायरस जांच नइ कर सकय। Google Play Store मं Play Protect खोल के Scan चलावव। अनजान जगह ले ऐप झन डालव।"],
+storage:["स्टोरेज के मदद","Android Settings → Storage खोलव। सिरिफ पहिचाने हुए फालतू फाइल हटावव अउ जरूरी फोटो-दस्तावेज के बैकअप रखव।"],
+battery:["बैटरी के जानकारी","Android Settings → Battery मं बैटरी के उपयोग देखव। ये वेबसाइट बैटरी के असली हालत नइ पढ़ सकय।"],
+slow:["फोन ला तेज करे के उपाय","फोन ला रीस्टार्ट करव, खाली स्टोरेज देखव अउ जऊन ऐप काम के नइ हे, ओला Settings ले हटावव। अनजान क्लीनर ऐप झन डालव।"],
+privacy:["ऐप के अनुमति","Android Settings → Apps → ऐप चुनव → Permissions खोलव। कैमरा, माइक्रोफोन अउ लोकेशन के अनुमति जरूरत परे तभे देवव।"],
+wifi:["वाई-फाई सुरक्षा","सार्वजनिक वाई-फाई मं बैंक के काम करे ले बचव। OTP अउ पासवर्ड कोनो ला झन बतावव। अनजान नेटवर्क मं अपने आप नइ जुड़व।"],
+scam:["ठगी ले बचव","OTP, UPI PIN, पासवर्ड या स्क्रीन शेयरिंग कोनो ला झन देवव। संदेह वाले लिंक झन खोलव।"],
+clean:["सुरक्षित सफाई","Settings → Storage मं जगह देखव। सिरिफ पहिचाने हुए फाइल हटावव। ये वेबसाइट तुमर निजी फाइल अपने आप नइ मिटाय।"],
+help:["मंय मदद करे बर तैयार हंव","ऊपर के विकल्प मं ले एक ठन चुनव या अपन समस्या लिखव।"]
+}};
+const lang=document.getElementById('language'),statusEl=document.getElementById('status');
+let lastText="",lastLocale="hi-IN";
+function selectedLocale(){return copy[lang.value]?lang.value:"hi-IN"}
+function setStatus(t){statusEl.textContent=t}
+function applyLanguage(){
+ const locale=selectedLocale(),t=copy[locale];
+ document.documentElement.lang=locale;
+ document.getElementById('tagline').textContent=t.tag;
+ document.getElementById('welcome').textContent=t.welcome;
+ document.getElementById('intro').textContent=t.intro;
+ document.getElementById('listen').textContent=t.listen;
+ document.getElementById('input-label').textContent=t.input;
+ document.getElementById('question').placeholder=t.placeholder;
+ document.getElementById('submit-question').textContent=t.submit;
+ document.getElementById('input-note').textContent=t.note;
+ document.getElementById('title').textContent=t.title;
+ document.getElementById('result').textContent=t.empty;
+ document.getElementById('speak').textContent=t.speak;
+ document.getElementById('clear').textContent=t.clear;
+ document.getElementById('important-title').textContent=t.importantTitle;
+ document.getElementById('important').textContent=t.important;
+ document.querySelectorAll('[data-label]').forEach(el=>el.textContent=t.labels[el.dataset.label]);
+ setStatus(t.status);
+ if(!copy[lang.value])setStatus("इस भाषा का अनुवाद अभी तैयार नहीं है। हिन्दी या English चुनें। / Translation not ready yet. Choose Hindi or English.");
+}
+function getAdvice(key){const locale=selectedLocale();return (advice[locale]||advice["hi-IN"])[key]||advice[locale].help}
+function speakText(text){
+ lastText=text;lastLocale=selectedLocale();
+ if(!('speechSynthesis'in window)){setStatus("इस ब्राउज़र में आवाज़ उपलब्ध नहीं है। / Speech output is unavailable.");return}
+ speechSynthesis.cancel();
+ const voices=speechSynthesis.getVoices();
+ const voice=voices.find(v=>v.lang.toLowerCase()===lastLocale.toLowerCase())||voices.find(v=>v.lang.toLowerCase().startsWith(lastLocale.split('-')[0].toLowerCase()));
+ if(lastLocale==="hne-IN"&&!voice){setStatus("छत्तीसगढ़ी टेक्स्ट उपलब्ध है, लेकिन इस फोन में छत्तीसगढ़ी आवाज़ नहीं मिली। हिन्दी आवाज़ में बदलकर नहीं बोलेंगे।");return}
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang=lastLocale;
+ if(voice)utterance.voice=voice;
+ utterance.onerror=()=>setStatus("आवाज़ नहीं चल पाई। आप टेक्स्ट पढ़ सकते हैं।");
+ speechSynthesis.speak(utterance);
+}
+function show(key){const item=getAdvice(key);document.getElementById('title').textContent=item[0];document.getElementById('result').textContent=item[1];speakText(item[1])}
+document.querySelectorAll('[data-key]').forEach(button=>button.addEventListener('click',()=>show(button.dataset.key)));
+lang.addEventListener('change',applyLanguage);
+document.getElementById('speak').onclick=()=>{if(lastText)speakText(lastText);else setStatus(copy[selectedLocale()].empty)};
+document.getElementById('clear').onclick=()=>{lastText="";document.getElementById('title').textContent=copy[selectedLocale()].title;document.getElementById('result').textContent=copy[selectedLocale()].empty};
+function routeQuestion(){
+ const q=document.getElementById('question').value.trim().toLowerCase();
+ if(!q){setStatus("पहले अपनी समस्या लिखें।");return}
+ let key="help";
+ if(/battery|बैटरी|बइटरी/.test(q))key="battery";
+ else if(/storage|स्टोरेज|जगह|मेमोरी/.test(q))key="storage";
+ else if(/slow|धीमा|धीरे|सुस्त|धीरे चलत/.test(q))key="slow";
+ else if(/wifi|वाई.?फाई|नेटवर्क/.test(q))key="wifi";
+ else if(/virus|वायरस|सुरक्षा|security|सुरक्षा/.test(q))key="security";
+ else if(/permission|अनुमति|परमिशन/.test(q))key="privacy";
+ else if(/scam|धोखा|ठगी|फ्रॉड/.test(q))key="scam";
+ else if(/clean|सफाई|फाइल हट/.test(q))key="clean";
+ show(key);
+}
+document.getElementById('submit-question').onclick=routeQuestion;
+document.getElementById('question').addEventListener('keydown',e=>{if(e.key==="Enter")routeQuestion()});
+document.getElementById('listen').onclick=()=>{
+ const locale=lang.value;
+ if(!copy[locale]){setStatus("इस भाषा की voice input सुविधा अभी तैयार नहीं है। हिन्दी या English चुनें, या नीचे लिखें।");return}
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){setStatus("इस ब्राउज़र में बोलकर लिखने की सुविधा नहीं है। नीचे लिखकर पूछें।");return}
+ const recognition=new SR();recognition.lang=locale;recognition.interimResults=false;recognition.maxAlternatives=1;
+ recognition.onstart=()=>setStatus("सुन रहा हूँ…");
+ recognition.onresult=e=>{const heard=e.results[0][0].transcript;document.getElementById('question').value=heard;setStatus("आपने कहा: "+heard);routeQuestion()};
+ recognition.onerror=e=>setStatus(e.error==="not-allowed"?"माइक्रोफ़ोन की अनुमति दें।":"आवाज़ समझ नहीं आई। नीचे लिखकर पूछें।");
+ recognition.onend=()=>{};
+ try{recognition.start()}catch(e){setStatus("माइक्रोफ़ोन फिर दबाएँ या नीचे लिखें।")}
 };
-let last='';const lang=document.getElementById('language');
-function say(t){last=t;if(!('speechSynthesis'in window))return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=lang.value==='hne-IN'||lang.value==='bho-IN'?'hi-IN':lang.value;speechSynthesis.speak(u)}
-function show(k){let v=data[k]||data.help;document.getElementById('title').textContent=v[0];document.getElementById('result').textContent=v[1];say(v[1])}
-document.querySelectorAll('[data-key]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.key)));
-document.getElementById('speak').onclick=()=>say(last||'पहले कोई विकल्प चुनें');document.getElementById('clear').onclick=()=>{document.getElementById('title').textContent='आपकी मदद यहाँ दिखाई देगी';document.getElementById('result').textContent='शुरू करने के लिए कोई विकल्प चुनें';last=''};
-document.getElementById('listen').onclick=()=>{let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){show('help');document.getElementById('status').textContent='इस ब्राउज़र में voice recognition उपलब्ध नहीं है';return}let r=new SR();r.lang=lang.value==='hne-IN'||lang.value==='bho-IN'?'hi-IN':lang.value;r.onresult=e=>{let q=e.results[0][0].transcript.toLowerCase();document.getElementById('status').textContent='आपने कहा: '+q;let k=q.includes('बैटरी')||q.includes('battery')?'battery':q.includes('स्टोरेज')||q.includes('storage')?'storage':q.includes('धीमा')||q.includes('slow')?'slow':q.includes('वाई')||q.includes('wifi')?'wifi':q.includes('वायरस')||q.includes('virus')||q.includes('सुरक्षा')?'security':q.includes('अनुमति')||q.includes('permission')?'privacy':q.includes('सफाई')||q.includes('clean')?'clean':q.includes('धोखा')||q.includes('scam')?'scam':'help';show(k)};r.onerror=()=>document.getElementById('status').textContent='फिर कोशिश करें या कोई बटन चुनें';try{r.start();document.getElementById('status').textContent='सुन रहा हूँ…'}catch(e){document.getElementById('status').textContent='माइक्रोफ़ोन फिर दबाएँ'}};
-</script></body></html>
+applyLanguage();
+</script>
+</body>
+</html>
