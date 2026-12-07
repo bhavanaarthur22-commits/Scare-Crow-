@@ -126,20 +126,27 @@ function applyLanguage(){
 function getAdvice(key){const locale=selectedLocale();return (advice[locale]||advice["hi-IN"])[key]||advice[locale].help}
 function speakText(text){
  lastText=text;lastLocale=selectedLocale();
- if(!('speechSynthesis'in window)){setStatus("इस ब्राउज़र में आवाज़ उपलब्ध नहीं है। / Speech output is unavailable.");return}
- speechSynthesis.cancel();
- const voices=speechSynthesis.getVoices();
- const voice=voices.find(v=>v.lang.toLowerCase()===lastLocale.toLowerCase())||voices.find(v=>v.lang.toLowerCase().startsWith(lastLocale.split('-')[0].toLowerCase()));
- if(lastLocale==="hne-IN"&&!voice){setStatus("छत्तीसगढ़ी टेक्स्ट उपलब्ध है, लेकिन इस फोन में छत्तीसगढ़ी आवाज़ नहीं मिली। हिन्दी आवाज़ में बदलकर नहीं बोलेंगे।");return}
+ if(!('speechSynthesis'in window)||typeof SpeechSynthesisUtterance==='undefined'){setStatus("इस ब्राउज़र में आवाज़ की सुविधा उपलब्ध नहीं है। टेक्स्ट पढ़ सकते हैं।");return}
+ const synth=window.speechSynthesis;
+ synth.cancel();
+ const voices=synth.getVoices();
+ let voice=voices.find(v=>v.lang.toLowerCase()===lastLocale.toLowerCase())||voices.find(v=>v.lang.toLowerCase().startsWith(lastLocale.split('-')[0].toLowerCase()));
+ let spokenLocale=lastLocale;
+ if(lastLocale==="hne-IN"&&!voice){
+   voice=voices.find(v=>v.lang.toLowerCase()==="hi-in")||voices.find(v=>v.lang.toLowerCase().startsWith("hi"));
+   if(voice){spokenLocale="hi-IN";setStatus("छत्तीसगढ़ी टेक्स्ट को उपलब्ध हिन्दी आवाज़ में सुनाया जा रहा है।")}
+   else {setStatus("इस फोन में हिन्दी/छत्तीसगढ़ी आवाज़ उपलब्ध नहीं है। Android में Text-to-speech voice इंस्टॉल करें।");return}
+ }
  const utterance=new SpeechSynthesisUtterance(text);
- utterance.lang=lastLocale;
+ utterance.lang=spokenLocale;
  if(voice)utterance.voice=voice;
- utterance.onerror=()=>setStatus("आवाज़ नहीं चल पाई। आप टेक्स्ट पढ़ सकते हैं।");
- speechSynthesis.speak(utterance);
+ utterance.onstart=()=>{if(lastLocale!=="hne-IN")setStatus("आवाज़ चल रही है…")};
+ utterance.onerror=()=>setStatus("आवाज़ नहीं चल पाई। कृपया फोन की Text-to-speech सेटिंग जाँचें।");
+ synth.speak(utterance);
 }
 function show(key){const item=getAdvice(key);document.getElementById('title').textContent=item[0];document.getElementById('result').textContent=item[1];speakText(item[1])}
 document.querySelectorAll('[data-key]').forEach(button=>button.addEventListener('click',()=>show(button.dataset.key)));
-lang.addEventListener('change',applyLanguage);
+lang.addEventListener('change',applyLanguage);\nlang.addEventListener('input',applyLanguage);
 document.getElementById('speak').onclick=()=>{if(lastText)speakText(lastText);else setStatus(copy[selectedLocale()].empty)};
 document.getElementById('clear').onclick=()=>{lastText="";document.getElementById('title').textContent=copy[selectedLocale()].title;document.getElementById('result').textContent=copy[selectedLocale()].empty};
 function routeQuestion(){
@@ -158,18 +165,18 @@ function routeQuestion(){
 }
 document.getElementById('submit-question').onclick=routeQuestion;
 document.getElementById('question').addEventListener('keydown',e=>{if(e.key==="Enter")routeQuestion()});
-document.getElementById('listen').onclick=()=>{
+document.getElementById('listen').addEventListener('click',()=>{
  const locale=lang.value;
- if(!copy[locale]){setStatus("इस भाषा की voice input सुविधा अभी तैयार नहीं है। हिन्दी या English चुनें, या नीचे लिखें।");return}
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){setStatus("इस ब्राउज़र में बोलकर लिखने की सुविधा नहीं है। नीचे लिखकर पूछें।");return}
- const recognition=new SR();recognition.lang=locale;recognition.interimResults=false;recognition.maxAlternatives=1;
- recognition.onstart=()=>setStatus("सुन रहा हूँ…");
+ if(!SR){setStatus("इस ब्राउज़र में voice typing समर्थित नहीं है। Chrome में खोलें या नीचे लिखकर पूछें।");return}
+ const recognition=new SR();
+ recognition.lang=locale==="hne-IN"?"hi-IN":locale;
+ recognition.interimResults=false;recognition.maxAlternatives=1;
+ recognition.onstart=()=>setStatus(locale==="hne-IN"?"सुन रहा हूँ… छत्तीसगढ़ी समझने की सुविधा फोन पर निर्भर है।":"सुन रहा हूँ…");
  recognition.onresult=e=>{const heard=e.results[0][0].transcript;document.getElementById('question').value=heard;setStatus("आपने कहा: "+heard);routeQuestion()};
- recognition.onerror=e=>setStatus(e.error==="not-allowed"?"माइक्रोफ़ोन की अनुमति दें।":"आवाज़ समझ नहीं आई। नीचे लिखकर पूछें।");
- recognition.onend=()=>{};
- try{recognition.start()}catch(e){setStatus("माइक्रोफ़ोन फिर दबाएँ या नीचे लिखें।")}
-};
+ recognition.onerror=e=>setStatus(e.error==="not-allowed"?"माइक्रोफ़ोन की अनुमति दें: Chrome → Site settings → Microphone → Allow.":"आवाज़ समझ नहीं आई। कृपया नीचे लिखकर पूछें।");
+ try{recognition.start()}catch(e){setStatus("माइक्रोफ़ोन शुरू नहीं हुआ। पेज रीफ्रेश करके फिर कोशिश करें।")}
+});
 applyLanguage();
 </script>
 </body>
