@@ -159,26 +159,33 @@ document.getElementById('clear').onclick=()=>{
  document.getElementById('result').textContent=copy[selectedLocale()].empty;
  setStatus("लिखी हुई समस्या और जवाब साफ़ कर दिए गए हैं।");
 };
-function routeQuestion(){
- const q=document.getElementById('question').value.trim().toLowerCase();
- if(!q){setStatus(copy[selectedLocale()].note);return}
- let key="help";
- const patterns=[
-  ["battery",/battery|बैटरी|बइटरी|चार्ज|charge|गरम होथे|जल्दी उतर/],
-  ["storage",/storage|स्टोरेज|जगह|मेमोरी|memory|space|फोटो भर गे|फाइल|file/],
-  ["slow",/slow|धीमा|धीरे|सुस्त|अटक|hang|लटक|रुक रुक|धीरे चलत|फोन नइ चलत/],
-  ["wifi",/wifi|wi-fi|वाई.?फाई|नेटवर्क|internet|इंटरनेट|नेट नइ|कनेक्शन/],
-  ["security",/virus|वायरस|सुरक्षा|security|सुरक्षित|hack|हैक|मैलवेयर|malware/],
-  ["privacy",/permission|अनुमति|परमिशन|camera|कैमरा|microphone|माइक्रोफोन|location|लोकेशन/],
-  ["scam",/scam|धोखा|ठगी|फ्रॉड|fraud|otp|ओटीपी|upi|यूपीआई|लिंक|link/],
-  ["clean",/clean|सफाई|फाइल हट|delete|डिलीट|कचरा|junk|जंक/]
- ];
- for(const [topic,pattern] of patterns){if(pattern.test(q)){key=topic;break}}
- const item=getAdvice(key);
- document.getElementById('title').textContent=item[0];
- document.getElementById('result').textContent=item[1];
- if(key==="help")setStatus("यह सवाल अभी मेरी मदद-सूची में नहीं है। कृपया सुरक्षा, बैटरी, स्टोरेज, वाई-फ़ाई या ऐप अनुमति के बारे में पूछें।");
- speakText(item[1]);
+async function routeQuestion(){
+ const field=document.getElementById('question');
+ const question=field.value.trim();
+ if(!question){setStatus(copy[selectedLocale()].note);return}
+ const locale=selectedLocale();
+ const title=document.getElementById('title');
+ const result=document.getElementById('result');
+ const submit=document.getElementById('submit-question');
+ submit.disabled=true;
+ submit.textContent=locale==="en-US"?"Thinking…":"जवाब तैयार हो रहा है…";
+ setStatus(locale==="en-US"?"Connecting to Bijuka AI…":"बिजूका AI से जवाब लिया जा रहा है…");
+ try{
+  const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,language:locale})});
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||"AI service unavailable");
+  title.textContent=locale==="en-US"?"Bijuka AI answer":"बिजूका AI का जवाब";
+  result.textContent=data.answer;
+  setStatus(locale==="en-US"?"AI answer is ready.":"AI का जवाब तैयार है।");
+  speakText(data.answer);
+ }catch(error){
+  title.textContent=locale==="en-US"?"AI connection needed":"AI कनेक्शन अभी तैयार नहीं है";
+  result.textContent=locale==="en-US"?"Your question was not matched to a fixed topic. The AI service is not connected yet. Please try again after the site owner enables the Cloudflare AI binding.":"आपका सवाल सामान्य सहायता सूची से अलग है। इसका सही जवाब देने के लिए Cloudflare में AI सेवा जोड़ना बाकी है। कृपया AI कनेक्शन चालू होने के बाद फिर कोशिश करें।";
+  setStatus(error.message==="AI service unavailable"?"AI सेवा अभी उपलब्ध नहीं है।":"AI से कनेक्शन नहीं हो पाया। कृपया बाद में कोशिश करें।");
+ }finally{
+  submit.disabled=false;
+  submit.textContent=copy[selectedLocale()].findHelp|| (locale==="en-US"?"Find help":"जवाब खोजें");
+ }
 }
 let activeRecognition=null;
 function startVoiceInput(autoAnswer){
