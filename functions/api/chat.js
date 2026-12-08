@@ -1,5 +1,5 @@
 const MAX_QUESTION_LENGTH = 700;
-const MODEL = "@cf/meta/llama-3.2-3b-instruct";
+const MODEL = "@cf/meta/llama-3.1-8b-instruct-fp8-fast";
 
 const SYSTEM_PROMPT = `You are BIJUKA, a calm, respectful, voice-first public-help assistant for people in India.
 Reply in the language requested: Hindi, English, or simple Chhattisgarhi. If the user's language is unclear, use simple Hindi.
