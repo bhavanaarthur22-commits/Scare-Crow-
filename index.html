@@ -174,62 +174,89 @@ function routeQuestion(){
 }
 document.getElementById('dictate').addEventListener('click',()=>{
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){setStatus("इस ब्राउज़र में बोलकर लिखने की सुविधा नहीं है। Chrome में खोलें या फोन के कीबोर्ड का माइक्रोफ़ोन इस्तेमाल करें।");return}
  const locale=selectedLocale();
+ const field=document.getElementById('question');
+ if(!SR){setStatus("इस ब्राउज़र में बोलकर लिखने की सुविधा उपलब्ध नहीं है। Chrome में खोलें या कीबोर्ड का माइक्रोफ़ोन इस्तेमाल करें।");return}
+ // A new recording always replaces the previous transcript; it never appends stale words.
+ if('speechSynthesis' in window) window.speechSynthesis.cancel();
+ field.value="";
+ const button=document.getElementById('dictate');
  const recognition=new SR();
+ let finalTranscript="";
  recognition.lang=locale==="hne-IN"?"hi-IN":locale;
  recognition.interimResults=true;
  recognition.continuous=false;
- recognition.maxAlternatives=1;
- const field=document.getElementById('question');
- const existing=field.value.trim();
- recognition.onstart=()=>{document.getElementById('dictate').textContent=copy[locale].dictateListening;setStatus("बोलिए… आपकी बात समस्या वाले बॉक्स में लिखी जाएगी।")};
- recognition.onresult=e=>{
-  let finalText="",interimText="";
-  for(let i=e.resultIndex;i<e.results.length;i++){
-   const words=e.results[i][0].transcript;
-   if(e.results[i].isFinal)finalText+=words;else interimText+=words;
-  }
-  const spoken=(finalText+interimText).trim();
-  field.value=(existing?existing+" ":"")+spoken;
-  if(finalText)field.value=(existing?existing+" ":"")+finalText.trim();
+ recognition.maxAlternatives=3;
+ recognition.onstart=()=>{
+  button.disabled=true;
+  button.textContent=copy[locale].dictateListening;
+  setStatus("सुन रहा हूँ… अब अपनी पूरी समस्या बोलें।");
  };
- recognition.onerror=e=>setStatus(e.error==="not-allowed"?"माइक्रोफ़ोन की अनुमति दें।":"आवाज़ समझ नहीं आई। दोबारा कोशिश करें।");
- recognition.onend=()=>{document.getElementById('dictate').textContent=copy[selectedLocale()].dictate;setStatus("आपकी बोली हुई बात लिख दी गई है। अब जवाब खोजें दबाएँ।")};
- try{recognition.start()}catch(e){document.getElementById('dictate').textContent=copy[locale].dictate;setStatus("माइक्रोफ़ोन शुरू नहीं हुआ। पेज रीफ्रेश करके फिर कोशिश करें।")}
+ recognition.onresult=e=>{
+  let complete="";
+  finalTranscript="";
+  for(let i=0;i<e.results.length;i++){
+   const result=e.results[i];
+   const words=result[0].transcript.trim();
+   if(words) complete+=(complete?" ":"")+words;
+   if(result.isFinal&&words) finalTranscript+=(finalTranscript?" ":"")+words;
+  }
+  // Show the current recognition, but keep final words separate from temporary guesses.
+  field.value=complete;
+  if(complete) setStatus("आपकी बात लिखी जा रही है… बोलना पूरा होने पर माइक अपने-आप बंद होगा।");
+ };
+ recognition.onerror=e=>{
+  setStatus(e.error==="not-allowed"?"माइक्रोफ़ोन की अनुमति दें: Chrome → Site settings → Microphone → Allow.":e.error==="no-speech"?"आवाज़ सुनाई नहीं दी। कृपया फिर से माइक दबाएँ।":"आवाज़ पहचानने में समस्या हुई। कृपया धीरे और साफ़ बोलें।");
+ };
+ recognition.onend=()=>{
+  button.disabled=false;
+  button.textContent=copy[selectedLocale()].dictate;
+  field.value=finalTranscript.trim();
+  if(finalTranscript.trim()) setStatus("आपकी बात लिख दी गई है। अब ‘जवाब खोजें’ दबाएँ।");
+  else {field.value="";setStatus("कोई साफ़ आवाज़ दर्ज नहीं हुई। फिर से माइक दबाकर बोलें।");}
+ };
+ try{recognition.start()}catch(e){
+  button.disabled=false;
+  button.textContent=copy[locale].dictate;
+  setStatus("माइक्रोफ़ोन शुरू नहीं हुआ। पेज रीफ्रेश करके फिर कोशिश करें।");
+ }
 });
 document.getElementById('submit-question').onclick=routeQuestion;
 document.getElementById('question').addEventListener('keydown',e=>{if(e.key==="Enter")routeQuestion()});
 document.getElementById('listen').addEventListener('click',()=>{
  const locale=selectedLocale();
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const field=document.getElementById('question');
  if(!SR){setStatus("इस ब्राउज़र में voice typing समर्थित नहीं है। Chrome में खोलें या नीचे लिखकर पूछें।");return}
- // Stop any spoken reply before opening the microphone, so Bijuka cannot transcribe its own voice.
  if('speechSynthesis' in window) window.speechSynthesis.cancel();
+ field.value="";
  const recognition=new SR();
  let finalHeard="";
  recognition.lang=locale==="hne-IN"?"hi-IN":locale;
- recognition.interimResults=true;recognition.continuous=false;recognition.maxAlternatives=1;
+ recognition.interimResults=true;
+ recognition.continuous=false;
+ recognition.maxAlternatives=3;
  recognition.onstart=()=>setStatus(locale==="hne-IN"?"सुन रहा हूँ… अब अपनी समस्या बोलव।":"सुन रहा हूँ… अब अपनी समस्या बोलें।");
  recognition.onresult=e=>{
-  let heard="";
-  for(let i=e.resultIndex;i<e.results.length;i++){
-   heard+=e.results[i][0].transcript;
-   if(e.results[i].isFinal) finalHeard+=e.results[i][0].transcript+" ";
+  let current="";
+  finalHeard="";
+  for(let i=0;i<e.results.length;i++){
+   const words=e.results[i][0].transcript.trim();
+   if(words) current+=(current?" ":"")+words;
+   if(e.results[i].isFinal&&words) finalHeard+=(finalHeard?" ":"")+words;
   }
-  document.getElementById('question').value=heard.trim();
-  setStatus("आपकी बात लिखी जा रही है: "+heard.trim());
+  field.value=current;
+  if(current) setStatus("आपकी बात लिखी जा रही है…");
  };
- recognition.onerror=e=>setStatus(e.error==="not-allowed"?"माइक्रोफ़ोन की अनुमति दें: Chrome → Site settings → Microphone → Allow.":"आवाज़ समझ नहीं आई। कृपया नीचे लिखकर पूछें।");
- // Wait until the microphone has fully stopped before Bijuka speaks its answer.
+ recognition.onerror=e=>setStatus(e.error==="not-allowed"?"माइक्रोफ़ोन की अनुमति दें: Chrome → Site settings → Microphone → Allow.":"आवाज़ समझ नहीं आई। कृपया फिर से बोलें।");
  recognition.onend=()=>{
-  const field=document.getElementById('question');
+  field.value=finalHeard.trim();
   if(finalHeard.trim()){
-   field.value=finalHeard.trim();
-   setStatus("आपकी बात लिख दी गई है। अब बिजूका जवाब देगा।");
+   setStatus("आपकी बात लिख दी गई है। अब जवाब तैयार हो रहा है।");
    routeQuestion();
-  } else {
-   setStatus("आपकी बात सुनाई नहीं दी। माइक दबाकर फिर बोलें या नीचे लिखें।");
+  }else{
+   field.value="";
+   setStatus("कोई साफ़ आवाज़ दर्ज नहीं हुई। माइक दबाकर फिर बोलें।");
   }
  };
  try{recognition.start()}catch(e){setStatus("माइक्रोफ़ोन शुरू नहीं हुआ। पेज रीफ्रेश करके फिर कोशिश करें।")}
