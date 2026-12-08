@@ -201,21 +201,37 @@ document.getElementById('dictate').addEventListener('click',()=>{
 document.getElementById('submit-question').onclick=routeQuestion;
 document.getElementById('question').addEventListener('keydown',e=>{if(e.key==="Enter")routeQuestion()});
 document.getElementById('listen').addEventListener('click',()=>{
- const locale=lang.value;
+ const locale=selectedLocale();
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){setStatus("इस ब्राउज़र में voice typing समर्थित नहीं है। Chrome में खोलें या नीचे लिखकर पूछें।");return}
+ // Stop any spoken reply before opening the microphone, so Bijuka cannot transcribe its own voice.
+ if('speechSynthesis' in window) window.speechSynthesis.cancel();
  const recognition=new SR();
+ let finalHeard="";
  recognition.lang=locale==="hne-IN"?"hi-IN":locale;
- recognition.interimResults=true;recognition.maxAlternatives=1;
+ recognition.interimResults=true;recognition.continuous=false;recognition.maxAlternatives=1;
  recognition.onstart=()=>setStatus(locale==="hne-IN"?"सुन रहा हूँ… अब अपनी समस्या बोलव।":"सुन रहा हूँ… अब अपनी समस्या बोलें।");
  recognition.onresult=e=>{
   let heard="";
-  for(let i=e.resultIndex;i<e.results.length;i++){heard+=e.results[i][0].transcript}
+  for(let i=e.resultIndex;i<e.results.length;i++){
+   heard+=e.results[i][0].transcript;
+   if(e.results[i].isFinal) finalHeard+=e.results[i][0].transcript+" ";
+  }
   document.getElementById('question').value=heard.trim();
   setStatus("आपकी बात लिखी जा रही है: "+heard.trim());
-  if(e.results[e.results.length-1].isFinal){setStatus("आपने कहा: "+heard.trim()+" — जवाब तैयार हो रहा है।");routeQuestion()}
  };
  recognition.onerror=e=>setStatus(e.error==="not-allowed"?"माइक्रोफ़ोन की अनुमति दें: Chrome → Site settings → Microphone → Allow.":"आवाज़ समझ नहीं आई। कृपया नीचे लिखकर पूछें।");
+ // Wait until the microphone has fully stopped before Bijuka speaks its answer.
+ recognition.onend=()=>{
+  const field=document.getElementById('question');
+  if(finalHeard.trim()){
+   field.value=finalHeard.trim();
+   setStatus("आपकी बात लिख दी गई है। अब बिजूका जवाब देगा।");
+   routeQuestion();
+  } else {
+   setStatus("आपकी बात सुनाई नहीं दी। माइक दबाकर फिर बोलें या नीचे लिखें।");
+  }
+ };
  try{recognition.start()}catch(e){setStatus("माइक्रोफ़ोन शुरू नहीं हुआ। पेज रीफ्रेश करके फिर कोशिश करें।")}
 });
 applyLanguage();
