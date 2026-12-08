@@ -13,13 +13,17 @@ export async function onRequestPost({ request, env }) {
   try {
     const result = await env.AI.run("@cf/zai-org/glm-4.7-flash", {
       messages: [{ role: "system", content: system }, { role: "user", content: question }],
-      max_tokens: 500
+      max_tokens: 700,
+      reasoning_effort: "low",
+      chat_template_kwargs: { enable_thinking: false }
     });
-    const answer = result?.response || result?.choices?.[0]?.message?.content;
+    const answer = result?.response || result?.choices?.[0]?.message?.content || result?.result?.response;
     if (!answer) return json({ error: "AI returned an empty answer" }, 502);
     return json({ answer: String(answer).slice(0, 4000) });
-  } catch {
-    return json({ error: "AI request failed" }, 502);
+  } catch (error) {
+    console.error("Bijuka Workers AI request failed", error);
+    const detail = error instanceof Error ? error.message : String(error);
+    return json({ error: "AI request failed", detail: detail.slice(0, 240) }, 502);
   }
 }
 export async function onRequest(context) {
