@@ -38,6 +38,8 @@
  </div>
  <section class="panel">
   <b id="input-label">अपनी समस्या लिखें</b>
+  <label for="phone-model" class="note">फोन का ब्रांड और मॉडल (वैकल्पिक / Phone brand & model)</label>
+  <input id="phone-model" type="text" autocomplete="off" placeholder="जैसे Samsung Galaxy A15, Redmi Note 13, Vivo Y28" maxlength="100" style="width:100%;box-sizing:border-box;margin:8px 0 12px;padding:14px;border:1px solid #cbd5d1;border-radius:12px;font:inherit">
   <div class="question-row"><input id="question" type="text" autocomplete="off" placeholder="जैसे: मोर फोन धीमा चलत हे"><button class="dictate" id="dictate" type="button" aria-label="बोलकर लिखें">🎤 बोलें</button></div>
   <button class="action" id="submit-question">जवाब खोजें</button>
   <p class="note" id="input-note">यदि चुनी हुई भाषा में बोलने की सुविधा आपके फोन में उपलब्ध नहीं है, तो यहाँ लिखकर पूछ सकते हैं।</p>
@@ -171,7 +173,7 @@ async function routeQuestion(){
  submit.textContent=locale==="en-US"?"Thinking…":"जवाब तैयार हो रहा है…";
  setStatus(locale==="en-US"?"Connecting to Bijuka AI…":"बिजूका AI से जवाब लिया जा रहा है…");
  try{
-  const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,language:locale})});
+  const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,language:locale,deviceModel:document.getElementById("phone-model").value.trim()})});
   const data=await response.json();
   if(!response.ok)throw new Error(data.error||"AI service unavailable");
   title.textContent=locale==="en-US"?"Bijuka AI answer":"बिजूका AI का जवाब";
