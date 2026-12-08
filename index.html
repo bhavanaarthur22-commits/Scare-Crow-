@@ -39,7 +39,7 @@
  <section class="panel">
   <b id="input-label">अपनी समस्या लिखें</b>
   <label for="phone-model" class="note">फोन का ब्रांड और मॉडल (वैकल्पिक / Phone brand & model)</label>
-  <input id="phone-model" type="text" autocomplete="off" placeholder="जैसे Samsung Galaxy A15, Redmi Note 13, Vivo Y28" maxlength="100" style="width:100%;box-sizing:border-box;margin:8px 0 12px;padding:14px;border:1px solid #cbd5d1;border-radius:12px;font:inherit">
+  <div class="question-row"><input id="phone-model" type="text" autocomplete="off" placeholder="जैसे Samsung Galaxy A15, Redmi Note 13, Vivo Y28" maxlength="100" style="flex:1;min-width:0;box-sizing:border-box;margin:8px 0 12px;padding:14px;border:1px solid #cbd5d1;border-radius:12px;font:inherit"><button class="dictate" id="dictate-model" type="button" aria-label="फोन मॉडल बोलकर लिखें">🎤 मॉडल बोलें</button></div>
   <div class="question-row"><input id="question" type="text" autocomplete="off" placeholder="जैसे: मोर फोन धीमा चलत हे"><button class="dictate" id="dictate" type="button" aria-label="बोलकर लिखें">🎤 बोलें</button></div>
   <button class="action" id="submit-question">जवाब खोजें</button>
   <p class="note" id="input-note">यदि चुनी हुई भाषा में बोलने की सुविधा आपके फोन में उपलब्ध नहीं है, तो यहाँ लिखकर पूछ सकते हैं।</p>
@@ -58,7 +58,7 @@
 <script>
 const copy={
 "hi-IN":{
-tag:"आपका स्मार्ट मोबाइल सहायता साथी",welcome:"नमस्ते! अपने फोन की समस्या चुनें।",intro:"कोई विकल्प चुनें या नीचे अपनी समस्या लिखें।",listen:"🎙️ वॉइस चैट शुरू करें",input:"अपनी समस्या लिखें या बोलें",dictate:"🎤 बोलें",dictateListening:"🔴 सुन रहा है…",placeholder:"जैसे: मेरा फोन धीमा चल रहा है",submit:"जवाब खोजें",note:"माइक दबाएँ और अपनी समस्या बोलें। आपकी बात टेक्स्ट में लिखी जाएगी और बिजूका जवाब आवाज़ में सुनाएगा।",title:"आपकी मदद यहाँ दिखाई देगी",empty:"शुरू करने के लिए कोई विकल्प चुनें।",speak:"🔊 सुनें",clear:"साफ़ करें",importantTitle:"ज़रूरी जानकारी",important:"यह वेबसाइट फोन का असली वायरस स्कैन नहीं करती, बैटरी हेल्थ नहीं पढ़ती और आपकी फाइलें अपने-आप नहीं हटाती। वास्तविक सुरक्षा जाँच के लिए Android Settings और Google Play Protect का उपयोग करें।",status:"माइक्रोफ़ोन दबाकर बोलें।",labels:{security:"सुरक्षा मार्गदर्शन",storage:"स्टोरेज सहायता",battery:"बैटरी जानकारी",slow:"फोन धीमा है",privacy:"ऐप अनुमति",wifi:"वाई-फ़ाई सुरक्षा",scam:"धोखाधड़ी संदेश",clean:"सुरक्षित सफाई",help:"सहायक से पूछें"}
+tag:"आपका स्मार्ट मोबाइल सहायता साथी",welcome:"नमस्ते! अपने फोन की समस्या चुनें।",intro:"कोई विकल्प चुनें या नीचे अपनी समस्या लिखें।",listen:"🎙️ वॉइस चैट शुरू करें",input:"अपनी समस्या लिखें या बोलें",dictate:"🎤 बोलें",dictateListening:"🔴 सुन रहा है…",modelDictate:"🎤 मॉडल बोलें",placeholder:"जैसे: मेरा फोन धीमा चल रहा है",submit:"जवाब खोजें",note:"माइक दबाएँ और अपनी समस्या बोलें। आपकी बात टेक्स्ट में लिखी जाएगी और बिजूका जवाब आवाज़ में सुनाएगा।",title:"आपकी मदद यहाँ दिखाई देगी",empty:"शुरू करने के लिए कोई विकल्प चुनें।",speak:"🔊 सुनें",clear:"साफ़ करें",importantTitle:"ज़रूरी जानकारी",important:"यह वेबसाइट फोन का असली वायरस स्कैन नहीं करती, बैटरी हेल्थ नहीं पढ़ती और आपकी फाइलें अपने-आप नहीं हटाती। वास्तविक सुरक्षा जाँच के लिए Android Settings और Google Play Protect का उपयोग करें।",status:"माइक्रोफ़ोन दबाकर बोलें।",labels:{security:"सुरक्षा मार्गदर्शन",storage:"स्टोरेज सहायता",battery:"बैटरी जानकारी",slow:"फोन धीमा है",privacy:"ऐप अनुमति",wifi:"वाई-फ़ाई सुरक्षा",scam:"धोखाधड़ी संदेश",clean:"सुरक्षित सफाई",help:"सहायक से पूछें"}
 },
 "en-US":{
 tag:"Your smart mobile help companion",welcome:"Hello! Choose the phone issue you need help with.",intro:"Choose a topic or type your question below.",listen:"🎙️ Start voice chat",input:"Type or speak your question",dictate:"🎤 Speak",dictateListening:"🔴 Listening…",placeholder:"For example: My phone is running slowly",submit:"Find help",note:"Tap the microphone and speak. Your words will appear as text, and Bijuka will read its reply aloud.",title:"Your help will appear here",empty:"Choose a topic to get started.",speak:"🔊 Listen",clear:"Clear",importantTitle:"Important information",important:"This website does not perform a real virus scan, read battery health, or delete your files. Use Android Settings and Google Play Protect for actual device security checks.",status:"Tap the microphone to speak.",labels:{security:"Security guidance",storage:"Storage help",battery:"Battery information",slow:"Phone is slow",privacy:"App permissions",wifi:"Wi-Fi safety",scam:"Scam messages",clean:"Safe cleanup",help:"Ask the assistant"}
@@ -113,6 +113,7 @@ function applyLanguage(){
  document.getElementById('listen').textContent=t.listen;
  document.getElementById('input-label').textContent=t.input;
  document.getElementById('dictate').textContent=t.dictate;
+ document.getElementById('dictate-model').textContent=t.modelDictate;
  document.getElementById('question').placeholder=t.placeholder;
  document.getElementById('submit-question').textContent=t.submit;
  document.getElementById('input-note').textContent=t.note;
@@ -193,11 +194,13 @@ async function routeQuestion(){
  }
 }
 let activeRecognition=null;
-function startVoiceInput(autoAnswer){
+function startVoiceInput(autoAnswer,targetId){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- const field=document.getElementById('question');
- const dictateButton=document.getElementById('dictate');
+ const field=document.getElementById(targetId||'question');
+ const isModelField=field.id==='phone-model';
+ const dictateButton=document.getElementById(isModelField?'dictate-model':'dictate');
  const chatButton=document.getElementById('listen');
+ const otherDictateButton=document.getElementById(isModelField?'dictate':'dictate-model');
  const locale=selectedLocale();
  if(!SR){setStatus("इस ब्राउज़र में बोलकर लिखने की सुविधा उपलब्ध नहीं है। Chrome में खोलें या कीबोर्ड का माइक्रोफ़ोन इस्तेमाल करें।");return}
  if(activeRecognition){try{activeRecognition.abort()}catch(e){} activeRecognition=null;}
@@ -212,6 +215,7 @@ function startVoiceInput(autoAnswer){
  recognition.continuous=false;
  recognition.maxAlternatives=1;
  dictateButton.disabled=true;
+ otherDictateButton.disabled=true;
  chatButton.disabled=true;
  dictateButton.textContent=copy[locale].dictateListening;
  chatButton.textContent="🔴 सुन रहा है…";
@@ -255,14 +259,16 @@ function startVoiceInput(autoAnswer){
  try{recognition.start()}catch(e){
   activeRecognition=null;
   dictateButton.disabled=false;
+  otherDictateButton.disabled=false;
   chatButton.disabled=false;
-  dictateButton.textContent=copy[locale].dictate;
+  dictateButton.textContent=isModelField?copy[locale].modelDictate:copy[locale].dictate;
   chatButton.textContent=copy[locale].listen;
   setStatus("माइक्रोफ़ोन शुरू नहीं हुआ। पेज रीफ्रेश करके फिर कोशिश करें।");
  }
 }
-document.getElementById('dictate').addEventListener('click',()=>startVoiceInput(false));
-document.getElementById('listen').addEventListener('click',()=>startVoiceInput(true));
+document.getElementById('dictate').addEventListener('click',()=>startVoiceInput(false,'question'));
+document.getElementById('dictate-model').addEventListener('click',()=>startVoiceInput(false,'phone-model'));
+document.getElementById('listen').addEventListener('click',()=>startVoiceInput(true,'question'));
 document.getElementById('submit-question').onclick=routeQuestion;
 document.getElementById('question').addEventListener('keydown',e=>{if(e.key==="Enter")routeQuestion()});
 applyLanguage();
