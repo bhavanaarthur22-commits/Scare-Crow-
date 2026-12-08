@@ -185,7 +185,7 @@ document.getElementById('clear').onclick=()=>{
  document.getElementById('result').textContent=copy[selectedLocale()].empty;
  setStatus("लिखी हुई समस्या और जवाब साफ़ कर दिए गए हैं।");
 };
-async async function routeQuestion(){
+async function routeQuestion(){
  const field=document.getElementById('question');
  const question=field.value.trim();
  if(!question){setStatus(copy[selectedLocale()].note);return}
