@@ -239,6 +239,17 @@ document.getElementById('bijuka-sos').addEventListener('click',async()=>{
 });
 document.getElementById('bijuka-stop').addEventListener('click',bijukaStopAlarm);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&bijukaTimer){bijukaStopAlarm();setStatus("ऐप पृष्ठ से बाहर जाने पर अलार्म रुक सकता है। इसे खुला रखें।")}});
+function playWelcomeGreeting(){
+ const locale=selectedLocale();
+ const greetings={
+  "hi-IN":"नमस्कार! मैं बिजूका हूँ। बताइए, आपको किस प्रकार की सहायता चाहिए?",
+  "en-US":"Hello! I am Bijuka. Please tell me what kind of help you need.",
+  "hne-IN":"जय जोहार! मैं बिजूका हंव। बतावव, आपमन ला कइसन मदद चाही?"
+ };
+ speakText(greetings[locale]||greetings["hi-IN"]);
+}
+lang.addEventListener('change',()=>{setTimeout(playWelcomeGreeting,250)});
+window.addEventListener('load',()=>{setTimeout(playWelcomeGreeting,700)});
 applyLanguage();
 </script>
 </body>
