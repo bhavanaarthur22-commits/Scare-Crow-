@@ -7,7 +7,7 @@
 <meta name="description" content="बिजूका (SCARE CROW) — सुरक्षित मोबाइल उपयोग के लिए हिन्दी, अंग्रेज़ी और छत्तीसगढ़ी सहायता।">
 <title>बिजूका | SCARE CROW – Mobile Help</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f8f6;color:#17343b;font-family:system-ui,sans-serif}header{background:linear-gradient(135deg,#12313b,#087f8c);color:white;padding:22px 18px;border-radius:0 0 26px 26px}.head{display:flex;justify-content:space-between;gap:12px;align-items:center}.logo{font-size:25px;font-weight:900;letter-spacing:.5px}.hindi-name{font-size:19px;font-weight:800;margin-top:3px}.tag{font-size:13px;margin-top:5px}select{max-width:48%;padding:10px;border:0;border-radius:12px}main{max-width:760px;margin:auto;padding:18px}.mic,.primary{width:100%;padding:16px;border:0;border-radius:18px;background:#f4bb43;font-size:18px;font-weight:800;margin:12px 0;color:#17343b}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.tile{background:white;border:1px solid #dbe9e5;border-radius:18px;padding:16px;text-align:left;min-height:112px;color:#17343b}.tile b{display:block;font-size:16px}.emoji{font-size:29px;display:block;margin-bottom:8px}.tile small{color:#637b80}.panel{background:white;border:1px solid #dbe9e5;border-radius:18px;padding:16px;margin-top:16px;line-height:1.55}.result{white-space:pre-wrap;font-size:14px}.action{border:0;border-radius:12px;padding:11px 15px;background:#087f8c;color:white;font-weight:700;margin:8px 6px 0 0}.foot{text-align:center;color:#60777d;font-size:13px;padding:22px}.founder{font-weight:800;color:#16434b}input{width:100%;padding:13px;border:1px solid #b9ceca;border-radius:12px;font:inherit;margin:6px 0}.note{font-size:12px;color:#526b70}.status{font-size:13px;margin-top:14px;min-height:20px}@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+*{box-sizing:border-box}body{margin:0;background:#f4f8f6;color:#17343b;font-family:system-ui,sans-serif}header{background:linear-gradient(135deg,#12313b,#087f8c);color:white;padding:22px 18px;border-radius:0 0 26px 26px}.head{display:flex;justify-content:space-between;gap:12px;align-items:center}.logo{font-size:25px;font-weight:900;letter-spacing:.5px}.hindi-name{font-size:19px;font-weight:800;margin-top:3px}.tag{font-size:13px;margin-top:5px}select{max-width:48%;padding:10px;border:0;border-radius:12px}main{max-width:760px;margin:auto;padding:18px}.mic,.primary{width:100%;padding:16px;border:0;border-radius:18px;background:#f4bb43;font-size:18px;font-weight:800;margin:12px 0;color:#17343b}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.tile{background:white;border:1px solid #dbe9e5;border-radius:18px;padding:16px;text-align:left;min-height:112px;color:#17343b}.tile b{display:block;font-size:16px}.emoji{font-size:29px;display:block;margin-bottom:8px}.tile small{color:#637b80}.panel{background:white;border:1px solid #dbe9e5;border-radius:18px;padding:16px;margin-top:16px;line-height:1.55}.result{white-space:pre-wrap;font-size:14px}.action{border:0;border-radius:12px;padding:11px 15px;background:#087f8c;color:white;font-weight:700;margin:8px 6px 0 0}.foot{text-align:center;color:#60777d;font-size:13px;padding:22px}.founder{font-weight:800;color:#16434b}input{width:100%;padding:13px;border:1px solid #b9ceca;border-radius:12px;font:inherit;margin:6px 0}.note{font-size:12px;color:#526b70}.question-row{display:flex;gap:8px;align-items:center}.question-row input{flex:1;min-width:0}.dictate{border:0;border-radius:12px;padding:13px 14px;background:#087f8c;color:white;font-weight:800;white-space:nowrap}.status{font-size:13px;margin-top:14px;min-height:20px}@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -38,7 +38,7 @@
  </div>
  <section class="panel">
   <b id="input-label">अपनी समस्या लिखें</b>
-  <input id="question" type="text" autocomplete="off" placeholder="जैसे: मोर फोन धीमा चलत हे">
+  <div class="question-row"><input id="question" type="text" autocomplete="off" placeholder="जैसे: मोर फोन धीमा चलत हे"><button class="dictate" id="dictate" type="button" aria-label="बोलकर लिखें">🎤 बोलें</button></div>
   <button class="action" id="submit-question">जवाब खोजें</button>
   <p class="note" id="input-note">यदि चुनी हुई भाषा में बोलने की सुविधा आपके फोन में उपलब्ध नहीं है, तो यहाँ लिखकर पूछ सकते हैं।</p>
  </section>
@@ -56,13 +56,13 @@
 <script>
 const copy={
 "hi-IN":{
-tag:"आपका स्मार्ट मोबाइल सहायता साथी",welcome:"नमस्ते! अपने फोन की समस्या चुनें।",intro:"कोई विकल्प चुनें या नीचे अपनी समस्या लिखें।",listen:"🎙️ वॉइस चैट शुरू करें",input:"अपनी समस्या लिखें",placeholder:"जैसे: मेरा फोन धीमा चल रहा है",submit:"जवाब खोजें",note:"माइक दबाएँ और अपनी समस्या बोलें। आपकी बात टेक्स्ट में लिखी जाएगी और बिजूका जवाब आवाज़ में सुनाएगा।",title:"आपकी मदद यहाँ दिखाई देगी",empty:"शुरू करने के लिए कोई विकल्प चुनें।",speak:"🔊 सुनें",clear:"साफ़ करें",importantTitle:"ज़रूरी जानकारी",important:"यह वेबसाइट फोन का असली वायरस स्कैन नहीं करती, बैटरी हेल्थ नहीं पढ़ती और आपकी फाइलें अपने-आप नहीं हटाती। वास्तविक सुरक्षा जाँच के लिए Android Settings और Google Play Protect का उपयोग करें।",status:"माइक्रोफ़ोन दबाकर बोलें।",labels:{security:"सुरक्षा मार्गदर्शन",storage:"स्टोरेज सहायता",battery:"बैटरी जानकारी",slow:"फोन धीमा है",privacy:"ऐप अनुमति",wifi:"वाई-फ़ाई सुरक्षा",scam:"धोखाधड़ी संदेश",clean:"सुरक्षित सफाई",help:"सहायक से पूछें"}
+tag:"आपका स्मार्ट मोबाइल सहायता साथी",welcome:"नमस्ते! अपने फोन की समस्या चुनें।",intro:"कोई विकल्प चुनें या नीचे अपनी समस्या लिखें।",listen:"🎙️ वॉइस चैट शुरू करें",input:"अपनी समस्या लिखें या बोलें",dictate:"🎤 बोलें",dictateListening:"🔴 सुन रहा है…",placeholder:"जैसे: मेरा फोन धीमा चल रहा है",submit:"जवाब खोजें",note:"माइक दबाएँ और अपनी समस्या बोलें। आपकी बात टेक्स्ट में लिखी जाएगी और बिजूका जवाब आवाज़ में सुनाएगा।",title:"आपकी मदद यहाँ दिखाई देगी",empty:"शुरू करने के लिए कोई विकल्प चुनें।",speak:"🔊 सुनें",clear:"साफ़ करें",importantTitle:"ज़रूरी जानकारी",important:"यह वेबसाइट फोन का असली वायरस स्कैन नहीं करती, बैटरी हेल्थ नहीं पढ़ती और आपकी फाइलें अपने-आप नहीं हटाती। वास्तविक सुरक्षा जाँच के लिए Android Settings और Google Play Protect का उपयोग करें।",status:"माइक्रोफ़ोन दबाकर बोलें।",labels:{security:"सुरक्षा मार्गदर्शन",storage:"स्टोरेज सहायता",battery:"बैटरी जानकारी",slow:"फोन धीमा है",privacy:"ऐप अनुमति",wifi:"वाई-फ़ाई सुरक्षा",scam:"धोखाधड़ी संदेश",clean:"सुरक्षित सफाई",help:"सहायक से पूछें"}
 },
 "en-US":{
-tag:"Your smart mobile help companion",welcome:"Hello! Choose the phone issue you need help with.",intro:"Choose a topic or type your question below.",listen:"🎙️ Start voice chat",input:"Type your question",placeholder:"For example: My phone is running slowly",submit:"Find help",note:"Tap the microphone and speak. Your words will appear as text, and Bijuka will read its reply aloud.",title:"Your help will appear here",empty:"Choose a topic to get started.",speak:"🔊 Listen",clear:"Clear",importantTitle:"Important information",important:"This website does not perform a real virus scan, read battery health, or delete your files. Use Android Settings and Google Play Protect for actual device security checks.",status:"Tap the microphone to speak.",labels:{security:"Security guidance",storage:"Storage help",battery:"Battery information",slow:"Phone is slow",privacy:"App permissions",wifi:"Wi-Fi safety",scam:"Scam messages",clean:"Safe cleanup",help:"Ask the assistant"}
+tag:"Your smart mobile help companion",welcome:"Hello! Choose the phone issue you need help with.",intro:"Choose a topic or type your question below.",listen:"🎙️ Start voice chat",input:"Type or speak your question",dictate:"🎤 Speak",dictateListening:"🔴 Listening…",placeholder:"For example: My phone is running slowly",submit:"Find help",note:"Tap the microphone and speak. Your words will appear as text, and Bijuka will read its reply aloud.",title:"Your help will appear here",empty:"Choose a topic to get started.",speak:"🔊 Listen",clear:"Clear",importantTitle:"Important information",important:"This website does not perform a real virus scan, read battery health, or delete your files. Use Android Settings and Google Play Protect for actual device security checks.",status:"Tap the microphone to speak.",labels:{security:"Security guidance",storage:"Storage help",battery:"Battery information",slow:"Phone is slow",privacy:"App permissions",wifi:"Wi-Fi safety",scam:"Scam messages",clean:"Safe cleanup",help:"Ask the assistant"}
 },
 "hne-IN":{
-tag:"तुमर मोबाइल बर मददगार साथी",welcome:"जय जोहार! अपन फोन के दिक्कत चुनव।",intro:"कोनो विकल्प चुनव या अपन समस्या नीचे लिखव।",listen:"🎙️ आवाज़ मं बात करव",input:"अपन समस्या लिखव",placeholder:"जइसे: मोर फोन धीरे चलत हे",submit:"मदद खोजव",note:"माइक दबा के अपन समस्या बोलव। तुमर बात लिखे जाही अउ बिजूका जवाब आवाज़ मं सुनाही।",title:"इहाँ तुमला मदद मिलही",empty:"सुरू करे बर एक ठन विकल्प चुनव।",speak:"🔊 सुनव",clear:"साफ करव",importantTitle:"जरूरी बात",important:"ये वेबसाइट फोन के असली वायरस जांच नइ करय, बैटरी के असली हालत नइ पढ़य अउ तुमर फाइल अपने आप नइ मिटाय। फोन के सुरक्षा जांच बर Android Settings अउ Google Play Protect के उपयोग करव।",status:"माइक्रोफोन दबा के बोलव।",labels:{security:"फोन सुरक्षा",storage:"स्टोरेज के मदद",battery:"बैटरी के जानकारी",slow:"फोन धीरे चलत हे",privacy:"ऐप के अनुमति",wifi:"वाई-फाई सुरक्षा",scam:"ठगी वाले संदेश",clean:"सुरक्षित सफाई",help:"मदद मांगव"}
+tag:"तुमर मोबाइल बर मददगार साथी",welcome:"जय जोहार! अपन फोन के दिक्कत चुनव।",intro:"कोनो विकल्प चुनव या अपन समस्या नीचे लिखव।",listen:"🎙️ आवाज़ मं बात करव",input:"अपन समस्या लिखव या बोलव",dictate:"🎤 बोलव",dictateListening:"🔴 सुनत हे…",placeholder:"जइसे: मोर फोन धीरे चलत हे",submit:"मदद खोजव",note:"माइक दबा के अपन समस्या बोलव। तुमर बात लिखे जाही अउ बिजूका जवाब आवाज़ मं सुनाही।",title:"इहाँ तुमला मदद मिलही",empty:"सुरू करे बर एक ठन विकल्प चुनव।",speak:"🔊 सुनव",clear:"साफ करव",importantTitle:"जरूरी बात",important:"ये वेबसाइट फोन के असली वायरस जांच नइ करय, बैटरी के असली हालत नइ पढ़य अउ तुमर फाइल अपने आप नइ मिटाय। फोन के सुरक्षा जांच बर Android Settings अउ Google Play Protect के उपयोग करव।",status:"माइक्रोफोन दबा के बोलव।",labels:{security:"फोन सुरक्षा",storage:"स्टोरेज के मदद",battery:"बैटरी के जानकारी",slow:"फोन धीरे चलत हे",privacy:"ऐप के अनुमति",wifi:"वाई-फाई सुरक्षा",scam:"ठगी वाले संदेश",clean:"सुरक्षित सफाई",help:"मदद मांगव"}
 }};
 const advice={
 "hi-IN":{
@@ -109,7 +109,7 @@ function applyLanguage(){
  document.getElementById('welcome').textContent=t.welcome;
  document.getElementById('intro').textContent=t.intro;
  document.getElementById('listen').textContent=t.listen;
- document.getElementById('input-label').textContent=t.input;
+ document.getElementById('input-label').textContent=t.input;\n document.getElementById('dictate').textContent=t.dictate;
  document.getElementById('question').placeholder=t.placeholder;
  document.getElementById('submit-question').textContent=t.submit;
  document.getElementById('input-note').textContent=t.note;
@@ -171,6 +171,32 @@ function routeQuestion(){
  if(key==="help")setStatus("यह सवाल अभी मेरी मदद-सूची में नहीं है। कृपया सुरक्षा, बैटरी, स्टोरेज, वाई-फ़ाई या ऐप अनुमति के बारे में पूछें।");
  speakText(item[1]);
 }
+document.getElementById('dictate').addEventListener('click',()=>{
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){setStatus("इस ब्राउज़र में बोलकर लिखने की सुविधा नहीं है। Chrome में खोलें या फोन के कीबोर्ड का माइक्रोफ़ोन इस्तेमाल करें।");return}
+ const locale=selectedLocale();
+ const recognition=new SR();
+ recognition.lang=locale==="hne-IN"?"hi-IN":locale;
+ recognition.interimResults=true;
+ recognition.continuous=false;
+ recognition.maxAlternatives=1;
+ const field=document.getElementById('question');
+ const existing=field.value.trim();
+ recognition.onstart=()=>{document.getElementById('dictate').textContent=copy[locale].dictateListening;setStatus("बोलिए… आपकी बात समस्या वाले बॉक्स में लिखी जाएगी।")};
+ recognition.onresult=e=>{
+  let finalText="",interimText="";
+  for(let i=e.resultIndex;i<e.results.length;i++){
+   const words=e.results[i][0].transcript;
+   if(e.results[i].isFinal)finalText+=words;else interimText+=words;
+  }
+  const spoken=(finalText+interimText).trim();
+  field.value=(existing?existing+" ":"")+spoken;
+  if(finalText)field.value=(existing?existing+" ":"")+finalText.trim();
+ };
+ recognition.onerror=e=>setStatus(e.error==="not-allowed"?"माइक्रोफ़ोन की अनुमति दें।":"आवाज़ समझ नहीं आई। दोबारा कोशिश करें।");
+ recognition.onend=()=>{document.getElementById('dictate').textContent=copy[selectedLocale()].dictate;setStatus("आपकी बोली हुई बात लिख दी गई है। अब जवाब खोजें दबाएँ।")};
+ try{recognition.start()}catch(e){document.getElementById('dictate').textContent=copy[locale].dictate;setStatus("माइक्रोफ़ोन शुरू नहीं हुआ। पेज रीफ्रेश करके फिर कोशिश करें।")}
+});
 document.getElementById('submit-question').onclick=routeQuestion;
 document.getElementById('question').addEventListener('keydown',e=>{if(e.key==="Enter")routeQuestion()});
 document.getElementById('listen').addEventListener('click',()=>{
