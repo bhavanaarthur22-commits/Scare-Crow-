@@ -137,9 +137,8 @@ function speakText(text){
  let voice=voices.find(v=>v.lang.toLowerCase()===lastLocale.toLowerCase())||voices.find(v=>v.lang.toLowerCase().startsWith(lastLocale.split('-')[0].toLowerCase()));
  let spokenLocale=lastLocale;
  if(lastLocale==="hne-IN"&&!voice){
-   voice=voices.find(v=>v.lang.toLowerCase()==="hi-in")||voices.find(v=>v.lang.toLowerCase().startsWith("hi"));
-   if(voice){spokenLocale="hi-IN";setStatus("छत्तीसगढ़ी टेक्स्ट को उपलब्ध हिन्दी आवाज़ में सुनाया जा रहा है।")}
-   else {setStatus("इस फोन में हिन्दी/छत्तीसगढ़ी आवाज़ उपलब्ध नहीं है। Android में Text-to-speech voice इंस्टॉल करें।");return}
+   setStatus("छत्तीसगढ़ी टेक्स्ट तैयार है, लेकिन इस फोन में छत्तीसगढ़ी बोलने वाली आवाज़ उपलब्ध नहीं मिली। इसलिए गलत हिन्दी आवाज़ नहीं चलाई गई।");
+   return;
  }
  const utterance=new SpeechSynthesisUtterance(text);
  utterance.lang=spokenLocale;
