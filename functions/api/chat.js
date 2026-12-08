@@ -22,6 +22,16 @@ function json(data, status = 200) {
 }
 
 export async function onRequestPost({ request, env }) {
+  const origin = request.headers.get("Origin");
+  if (origin) {
+    try {
+      if (new URL(origin).origin !== new URL(request.url).origin) {
+        return json({ error: "ORIGIN_NOT_ALLOWED", message: "This request is not allowed." }, 403);
+      }
+    } catch {
+      return json({ error: "INVALID_ORIGIN", message: "This request is not allowed." }, 403);
+    }
+  }
   if (!env.AI || typeof env.AI.run !== "function") {
     return json({ error: "AI_SERVICE_NOT_CONFIGURED", message: "AI service is not connected yet." }, 503);
   }
