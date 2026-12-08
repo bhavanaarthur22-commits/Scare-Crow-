@@ -19,6 +19,7 @@
    <option value="mr-IN">मराठी (जल्द)</option><option value="gu-IN">ગુજરાતી (जल्द)</option><option value="bn-IN">বাংলা (जल्द)</option><option value="bho-IN">भोजपुरी (जल्द)</option><option value="pa-IN">ਪੰਜਾਬੀ (जल्द)</option><option value="ur-IN">اردو (जल्द)</option><option value="ta-IN">தமிழ் (जल्द)</option><option value="te-IN">తెలుగు (जल्द)</option><option value="kn-IN">ಕನ್ನಡ (जल्द)</option><option value="ml-IN">മലയാളം (जल्द)</option><option value="or-IN">ଓଡ଼ିଆ (जल्द)</option><option value="as-IN">অসমীয়া (जल्द)</option>
   </select>
  </div>
+ <button class="action" id="voice-enable" type="button">🔊 आवाज़ चालू करें</button>
  <div id="status" class="status" aria-live="polite">माइक्रोफ़ोन दबाकर बोलें।</div>
 </header>
 <main>
@@ -64,15 +65,15 @@
 <script>
 const copy={
 "hi-IN":{
-bijukaTitle:"🆘 BIJUKA NEXT – आपातकालीन अलार्म",bijukaDesc:"फोन चालू हो और यह पेज खुला हो, तभी यह ऐप अपने स्पीकर से अलार्म बजा सकता है।",bijukaArm:"सुरक्षा मोड चालू करें",bijukaSos:"🆘 SOS अलार्म",bijukaStop:"अलार्म बंद करें",bijukaNote:"महत्वपूर्ण: फोन पूरी तरह बंद हो या बैटरी शून्य हो तो ऐप नहीं चल सकता और अलार्म नहीं बजेगा। उसके लिए अलग बैटरी वाला हार्डवेयर चाहिए।",bijukaArmed:"सुरक्षा मोड चालू है। SOS दबाने पर अलार्म बजेगा।",bijukaOff:"सुरक्षा मोड बंद है।",
+voiceEnable:"🔊 आवाज़ चालू करें",bijukaTitle:"🆘 BIJUKA NEXT – आपातकालीन अलार्म",bijukaDesc:"फोन चालू हो और यह पेज खुला हो, तभी यह ऐप अपने स्पीकर से अलार्म बजा सकता है।",bijukaArm:"सुरक्षा मोड चालू करें",bijukaSos:"🆘 SOS अलार्म",bijukaStop:"अलार्म बंद करें",bijukaNote:"महत्वपूर्ण: फोन पूरी तरह बंद हो या बैटरी शून्य हो तो ऐप नहीं चल सकता और अलार्म नहीं बजेगा। उसके लिए अलग बैटरी वाला हार्डवेयर चाहिए।",bijukaArmed:"सुरक्षा मोड चालू है। SOS दबाने पर अलार्म बजेगा।",bijukaOff:"सुरक्षा मोड बंद है।",
 tag:"आपका स्मार्ट मोबाइल सहायता साथी",welcome:"नमस्ते! अपने फोन की समस्या चुनें।",intro:"कोई विकल्प चुनें या नीचे अपनी समस्या लिखें।",listen:"🎙️ वॉइस चैट शुरू करें",input:"अपनी समस्या लिखें",placeholder:"जैसे: मेरा फोन धीमा चल रहा है",submit:"जवाब खोजें",note:"माइक दबाएँ और अपनी समस्या बोलें। आपकी बात टेक्स्ट में लिखी जाएगी और बिजूका जवाब आवाज़ में सुनाएगा।",title:"आपकी मदद यहाँ दिखाई देगी",empty:"शुरू करने के लिए कोई विकल्प चुनें।",speak:"🔊 सुनें",clear:"साफ़ करें",importantTitle:"ज़रूरी जानकारी",important:"यह वेबसाइट फोन का असली वायरस स्कैन नहीं करती, बैटरी हेल्थ नहीं पढ़ती और आपकी फाइलें अपने-आप नहीं हटाती। वास्तविक सुरक्षा जाँच के लिए Android Settings और Google Play Protect का उपयोग करें।",status:"माइक्रोफ़ोन दबाकर बोलें।",labels:{security:"सुरक्षा मार्गदर्शन",storage:"स्टोरेज सहायता",battery:"बैटरी जानकारी",slow:"फोन धीमा है",privacy:"ऐप अनुमति",wifi:"वाई-फ़ाई सुरक्षा",scam:"धोखाधड़ी संदेश",clean:"सुरक्षित सफाई",help:"सहायक से पूछें"}
 },
 "en-US":{
-bijukaTitle:"🆘 BIJUKA NEXT – Emergency alarm",bijukaDesc:"This app can sound an alarm through the phone speaker only while the phone is on and this page is open.",bijukaArm:"Turn safety mode on",bijukaSos:"🆘 SOS alarm",bijukaStop:"Stop alarm",bijukaNote:"Important: If the phone is completely powered off or its battery is empty, the app cannot run or sound an alarm. Separate battery-powered hardware is required.",bijukaArmed:"Safety mode is on. Press SOS to sound the alarm.",bijukaOff:"Safety mode is off.",
+voiceEnable:"🔊 Enable voice",bijukaTitle:"🆘 BIJUKA NEXT – Emergency alarm",bijukaDesc:"This app can sound an alarm through the phone speaker only while the phone is on and this page is open.",bijukaArm:"Turn safety mode on",bijukaSos:"🆘 SOS alarm",bijukaStop:"Stop alarm",bijukaNote:"Important: If the phone is completely powered off or its battery is empty, the app cannot run or sound an alarm. Separate battery-powered hardware is required.",bijukaArmed:"Safety mode is on. Press SOS to sound the alarm.",bijukaOff:"Safety mode is off.",
 tag:"Your smart mobile help companion",welcome:"Hello! Choose the phone issue you need help with.",intro:"Choose a topic or type your question below.",listen:"🎙️ Start voice chat",input:"Type your question",placeholder:"For example: My phone is running slowly",submit:"Find help",note:"Tap the microphone and speak. Your words will appear as text, and Bijuka will read its reply aloud.",title:"Your help will appear here",empty:"Choose a topic to get started.",speak:"🔊 Listen",clear:"Clear",importantTitle:"Important information",important:"This website does not perform a real virus scan, read battery health, or delete your files. Use Android Settings and Google Play Protect for actual device security checks.",status:"Tap the microphone to speak.",labels:{security:"Security guidance",storage:"Storage help",battery:"Battery information",slow:"Phone is slow",privacy:"App permissions",wifi:"Wi-Fi safety",scam:"Scam messages",clean:"Safe cleanup",help:"Ask the assistant"}
 },
 "hne-IN":{
-bijukaTitle:"🆘 BIJUKA NEXT – आपातकालीन अलारम",bijukaDesc:"फोन चालू रहिही अउ ये पेज खुला रहिही, तभे ऐप फोन के स्पीकर ले अलारम बजा सकही।",bijukaArm:"सुरक्षा मोड चालू करव",bijukaSos:"🆘 SOS अलारम",bijukaStop:"अलारम बंद करव",bijukaNote:"जरूरी बात: फोन पूरा बंद हो जाही या बैटरी खतम हो जाही त ऐप नइ चल सकय अउ अलारम नइ बजही। एकर बर अलग बैटरी वाला हार्डवेयर चाही।",bijukaArmed:"सुरक्षा मोड चालू हे। अलारम बर SOS दबावव।",bijukaOff:"सुरक्षा मोड बंद हे।",
+voiceEnable:"🔊 आवाज़ चालू करव",bijukaTitle:"🆘 BIJUKA NEXT – आपातकालीन अलारम",bijukaDesc:"फोन चालू रहिही अउ ये पेज खुला रहिही, तभे ऐप फोन के स्पीकर ले अलारम बजा सकही।",bijukaArm:"सुरक्षा मोड चालू करव",bijukaSos:"🆘 SOS अलारम",bijukaStop:"अलारम बंद करव",bijukaNote:"जरूरी बात: फोन पूरा बंद हो जाही या बैटरी खतम हो जाही त ऐप नइ चल सकय अउ अलारम नइ बजही। एकर बर अलग बैटरी वाला हार्डवेयर चाही।",bijukaArmed:"सुरक्षा मोड चालू हे। अलारम बर SOS दबावव।",bijukaOff:"सुरक्षा मोड बंद हे।",
 tag:"तुमर मोबाइल बर मददगार साथी",welcome:"जय जोहार! अपन फोन के दिक्कत चुनव।",intro:"कोनो विकल्प चुनव या अपन समस्या नीचे लिखव।",listen:"🎙️ आवाज़ मं बात करव",input:"अपन समस्या लिखव",placeholder:"जइसे: मोर फोन धीरे चलत हे",submit:"मदद खोजव",note:"माइक दबा के अपन समस्या बोलव। तुमर बात लिखे जाही अउ बिजूका जवाब आवाज़ मं सुनाही।",title:"इहाँ तुमला मदद मिलही",empty:"सुरू करे बर एक ठन विकल्प चुनव।",speak:"🔊 सुनव",clear:"साफ करव",importantTitle:"जरूरी बात",important:"ये वेबसाइट फोन के असली वायरस जांच नइ करय, बैटरी के असली हालत नइ पढ़य अउ तुमर फाइल अपने आप नइ मिटाय। फोन के सुरक्षा जांच बर Android Settings अउ Google Play Protect के उपयोग करव।",status:"माइक्रोफोन दबा के बोलव।",labels:{security:"फोन सुरक्षा",storage:"स्टोरेज के मदद",battery:"बैटरी के जानकारी",slow:"फोन धीरे चलत हे",privacy:"ऐप के अनुमति",wifi:"वाई-फाई सुरक्षा",scam:"ठगी वाले संदेश",clean:"सुरक्षित सफाई",help:"मदद मांगव"}
 }};
 const advice={
@@ -116,6 +117,7 @@ function setStatus(t){statusEl.textContent=t}
 function applyLanguage(){
  const locale=selectedLocale(),t=copy[locale];
  document.documentElement.lang=locale;
+ document.getElementById('voice-enable').textContent=t.voiceEnable;
  document.getElementById('bijuka-title').textContent=t.bijukaTitle;
  document.getElementById('bijuka-desc').textContent=t.bijukaDesc;
  document.getElementById('bijuka-arm').textContent=t.bijukaArm;
@@ -164,6 +166,7 @@ function speakText(text){
 function show(key){const item=getAdvice(key);document.getElementById('title').textContent=item[0];document.getElementById('result').textContent=item[1];speakText(item[1])}
 document.querySelectorAll('[data-key]').forEach(button=>button.addEventListener('click',()=>show(button.dataset.key)));
 lang.addEventListener('change',applyLanguage);
+document.getElementById('voice-enable').addEventListener('click',playWelcomeGreeting);
 lang.addEventListener('input',applyLanguage);
 document.getElementById('speak').onclick=()=>{if(lastText)speakText(lastText);else setStatus(copy[selectedLocale()].empty)};
 document.getElementById('clear').onclick=()=>{lastText="";document.getElementById('title').textContent=copy[selectedLocale()].title;document.getElementById('result').textContent=copy[selectedLocale()].empty};
