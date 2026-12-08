@@ -186,7 +186,8 @@ async function routeQuestion(){
   speakText(data.answer);
  }catch(error){
   title.textContent=locale==="en-US"?"AI is not connected yet":"AI कनेक्शन अभी तैयार नहीं है";
-  result.textContent=locale==="en-US"?"Bijuka could not reach its AI service. Please try again later or contact the site owner.":"बिजूका अभी AI सेवा से जुड़ नहीं पाया। कृपया थोड़ी देर बाद फिर कोशिश करें।";
+  const detail=error&&error.message?error.message:"";
+  result.textContent=detail?(locale==="en-US"?"Technical detail: "+detail:"तकनीकी जानकारी: "+detail):(locale==="en-US"?"Bijuka could not reach its AI service. Please try again later.":"बिजूका अभी AI सेवा से जुड़ नहीं पाया। कृपया थोड़ी देर बाद फिर कोशिश करें।");
   setStatus(locale==="en-US"?"AI service unavailable.":"AI सेवा अभी उपलब्ध नहीं है।");
  }finally{
   submit.disabled=false;
