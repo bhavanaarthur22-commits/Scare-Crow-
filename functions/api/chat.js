@@ -23,9 +23,34 @@ CHARGING SAFETY (MANDATORY): If the user reports charging, battery, charger, cab
       reasoning_effort: "low",
       chat_template_kwargs: { enable_thinking: false }
     });
-    const answer = result?.response || result?.choices?.[0]?.message?.content || result?.result?.response;
+    let answer = result?.response || result?.choices?.[0]?.message?.content || result?.result?.response;
     if (!answer) return json({ error: "AI returned an empty answer" }, 502);
-    return json({ answer: String(answer).slice(0, 4000) });
+    answer = String(answer);
+    if (language === "hne-IN") {
+      const marathiLeak = /होण्यास|होण्याचे|धीमगती|सामान्य कारण आहेत|सोप्या उपाय|वापरून पहा|तपासणी करा|असल्यास|पाहत आहे|करण्यासाठी/.test(answer);
+      if (marathiLeak) {
+        const retry = await env.AI.run("@cf/zai-org/glm-4.7-flash", {
+          messages: [
+            { role: "system", content: system + "\\nCRITICAL LANGUAGE CORRECTION: The previous draft was Marathi, which is wrong. Rewrite the answer in simple everyday Chhattisgarhi only, not Marathi, not standard Hindi. Use familiar Chhattisgarhi grammar and words. If unsure of a technical term, keep only that term in English. Never invent dialect words. Follow all safety rules." },
+            { role: "user", content: question }
+          ],
+          max_tokens: 500,
+          reasoning_effort: "low",
+          chat_template_kwargs: { enable_thinking: false }
+        });
+        const corrected = retry?.response || retry?.choices?.[0]?.message?.content || retry?.result?.response;
+        if (corrected && !/होण्यास|होण्याचे|धीमगती|सामान्य कारण आहेत|सोप्या उपाय|वापरून पहा|तपासणी करा|असल्यास|पाहत आहे|करण्यासाठी/.test(String(corrected))) {
+          answer = String(corrected);
+        } else {
+          answer = "मोर फोन के चार्जिंग मं दिक्कत हे त पहिली फोन अउ चार्जर ला देखव। केबल या चार्जर मं टूट-फूट दिखय, फोन गरम होवय, गंध आवय या पानी गे होय त चार्जिंग बंद करव। सही हालत वाले compatible चार्जर अउ केबल ले थोकिन बेर निगरानी मं जांचव। चार्जिंग पोर्ट मं काठी, पिन या अउ कुछू झन डारव। दिक्कत बने रहय त अधिकृत service centre मं दिखावव।";
+        }
+      }
+      const unsafeChargingAdvice = /काठी|पिन|सुई|टूथपिक|कपास|ब्रश|खुरच|डालकर साफ|घंटे तक चार्ज|रातभर चार्ज/.test(answer);
+      if (/चार्ज|बैटरी|charger|charging|cable|केबल/i.test(question) && unsafeChargingAdvice) {
+        answer = "चार्जिंग मं दिक्कत हे त फोन अउ चार्जर ला देखव। टूट-फूट, गरमी, गंध या पानी के निशान दिखय त चार्जिंग बंद करव। सही हालत वाले compatible केबल अउ चार्जर ले थोकिन बेर निगरानी मं जांचव। चार्जिंग पोर्ट मं काठी, पिन या अउ कुछू झन डारव। दिक्कत बने रहय त अधिकृत service centre मं दिखावव।";
+      }
+    }
+    return json({ answer: answer.slice(0, 4000) });
   } catch (error) {
     console.error("Bijuka Workers AI request failed", error);
     const detail = error instanceof Error ? error.message : String(error);
