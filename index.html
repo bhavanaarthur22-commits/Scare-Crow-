@@ -150,7 +150,15 @@ document.querySelectorAll('[data-key]').forEach(button=>button.addEventListener(
 lang.addEventListener('change',applyLanguage);
 lang.addEventListener('input',applyLanguage);
 document.getElementById('speak').onclick=()=>{if(lastText)speakText(lastText);else setStatus(copy[selectedLocale()].empty)};
-document.getElementById('clear').onclick=()=>{lastText="";document.getElementById('title').textContent=copy[selectedLocale()].title;document.getElementById('result').textContent=copy[selectedLocale()].empty};
+document.getElementById('clear').onclick=()=>{
+ if(activeRecognition){try{activeRecognition.abort()}catch(e){} activeRecognition=null;}
+ if('speechSynthesis'in window)window.speechSynthesis.cancel();
+ document.getElementById('question').value="";
+ lastText="";
+ document.getElementById('title').textContent=copy[selectedLocale()].title;
+ document.getElementById('result').textContent=copy[selectedLocale()].empty;
+ setStatus("लिखी हुई समस्या और जवाब साफ़ कर दिए गए हैं।");
+};
 function routeQuestion(){
  const q=document.getElementById('question').value.trim().toLowerCase();
  if(!q){setStatus(copy[selectedLocale()].note);return}
@@ -172,95 +180,79 @@ function routeQuestion(){
  if(key==="help")setStatus("यह सवाल अभी मेरी मदद-सूची में नहीं है। कृपया सुरक्षा, बैटरी, स्टोरेज, वाई-फ़ाई या ऐप अनुमति के बारे में पूछें।");
  speakText(item[1]);
 }
-document.getElementById('dictate').addEventListener('click',()=>{
+let activeRecognition=null;
+function startVoiceInput(autoAnswer){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- const locale=selectedLocale();
  const field=document.getElementById('question');
+ const dictateButton=document.getElementById('dictate');
+ const chatButton=document.getElementById('listen');
+ const locale=selectedLocale();
  if(!SR){setStatus("इस ब्राउज़र में बोलकर लिखने की सुविधा उपलब्ध नहीं है। Chrome में खोलें या कीबोर्ड का माइक्रोफ़ोन इस्तेमाल करें।");return}
- // A new recording always replaces the previous transcript; it never appends stale words.
- if('speechSynthesis' in window) window.speechSynthesis.cancel();
+ if(activeRecognition){try{activeRecognition.abort()}catch(e){} activeRecognition=null;}
+ if('speechSynthesis'in window)window.speechSynthesis.cancel();
  field.value="";
- const button=document.getElementById('dictate');
- const recognition=new SR();
  let finalTranscript="";
- recognition.lang=locale==="hne-IN"?"hi-IN":locale;
- recognition.interimResults=true;
- recognition.continuous=false;
- recognition.maxAlternatives=3;
- recognition.onstart=()=>{
-  button.disabled=true;
-  button.textContent=copy[locale].dictateListening;
-  setStatus("सुन रहा हूँ… अब अपनी पूरी समस्या बोलें।");
- };
- recognition.onresult=e=>{
-  let complete="";
-  finalTranscript="";
-  for(let i=0;i<e.results.length;i++){
-   const result=e.results[i];
-   const words=result[0].transcript.trim();
-   if(words) complete+=(complete?" ":"")+words;
-   if(result.isFinal&&words) finalTranscript+=(finalTranscript?" ":"")+words;
-  }
-  // Show the current recognition, but keep final words separate from temporary guesses.
-  field.value=complete;
-  if(complete) setStatus("आपकी बात लिखी जा रही है… बोलना पूरा होने पर माइक अपने-आप बंद होगा।");
- };
- recognition.onerror=e=>{
-  setStatus(e.error==="not-allowed"?"माइक्रोफ़ोन की अनुमति दें: Chrome → Site settings → Microphone → Allow.":e.error==="no-speech"?"आवाज़ सुनाई नहीं दी। कृपया फिर से माइक दबाएँ।":"आवाज़ पहचानने में समस्या हुई। कृपया धीरे और साफ़ बोलें।");
- };
- recognition.onend=()=>{
-  button.disabled=false;
-  button.textContent=copy[selectedLocale()].dictate;
-  field.value=finalTranscript.trim();
-  if(finalTranscript.trim()) setStatus("आपकी बात लिख दी गई है। अब ‘जवाब खोजें’ दबाएँ।");
-  else {field.value="";setStatus("कोई साफ़ आवाज़ दर्ज नहीं हुई। फिर से माइक दबाकर बोलें।");}
- };
- try{recognition.start()}catch(e){
-  button.disabled=false;
-  button.textContent=copy[locale].dictate;
-  setStatus("माइक्रोफ़ोन शुरू नहीं हुआ। पेज रीफ्रेश करके फिर कोशिश करें।");
- }
-});
-document.getElementById('submit-question').onclick=routeQuestion;
-document.getElementById('question').addEventListener('keydown',e=>{if(e.key==="Enter")routeQuestion()});
-document.getElementById('listen').addEventListener('click',()=>{
- const locale=selectedLocale();
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- const field=document.getElementById('question');
- if(!SR){setStatus("इस ब्राउज़र में voice typing समर्थित नहीं है। Chrome में खोलें या नीचे लिखकर पूछें।");return}
- if('speechSynthesis' in window) window.speechSynthesis.cancel();
- field.value="";
+ let hadError=false;
  const recognition=new SR();
- let finalHeard="";
+ activeRecognition=recognition;
  recognition.lang=locale==="hne-IN"?"hi-IN":locale;
  recognition.interimResults=true;
  recognition.continuous=false;
- recognition.maxAlternatives=3;
- recognition.onstart=()=>setStatus(locale==="hne-IN"?"सुन रहा हूँ… अब अपनी समस्या बोलव।":"सुन रहा हूँ… अब अपनी समस्या बोलें।");
+ recognition.maxAlternatives=1;
+ dictateButton.disabled=true;
+ chatButton.disabled=true;
+ dictateButton.textContent=copy[locale].dictateListening;
+ chatButton.textContent="🔴 सुन रहा है…";
+ setStatus(locale==="hne-IN"?"सुन रहा हूँ… अपन बात पूरा बोलव।":"सुन रहा हूँ… अपनी पूरी बात बोलें।");
  recognition.onresult=e=>{
-  let current="";
-  finalHeard="";
+  let finalWords="";
+  let interimWords="";
   for(let i=0;i<e.results.length;i++){
    const words=e.results[i][0].transcript.trim();
-   if(words) current+=(current?" ":"")+words;
-   if(e.results[i].isFinal&&words) finalHeard+=(finalHeard?" ":"")+words;
+   if(!words)continue;
+   if(e.results[i].isFinal)finalWords+=(finalWords?" ":"")+words;
+   else interimWords+=(interimWords?" ":"")+words;
   }
-  field.value=current;
-  if(current) setStatus("आपकी बात लिखी जा रही है…");
+  if(finalWords)finalTranscript=finalWords;
+  field.value=(finalTranscript+(interimWords?" "+interimWords:"")).trim();
+  if(field.value)setStatus("आपकी बात लिखी जा रही है… बोलना पूरा होने पर माइक बंद होगा।");
  };
- recognition.onerror=e=>setStatus(e.error==="not-allowed"?"माइक्रोफ़ोन की अनुमति दें: Chrome → Site settings → Microphone → Allow.":"आवाज़ समझ नहीं आई। कृपया फिर से बोलें।");
+ recognition.onerror=e=>{
+  hadError=true;
+  setStatus(e.error==="not-allowed"?"माइक्रोफ़ोन की अनुमति दें: Chrome → Site settings → Microphone → Allow.":e.error==="no-speech"?"आवाज़ सुनाई नहीं दी। फिर से माइक दबाकर बोलें।":"आवाज़ पहचानने में समस्या हुई। धीरे और साफ़ बोलें।");
+ };
  recognition.onend=()=>{
-  field.value=finalHeard.trim();
-  if(finalHeard.trim()){
-   setStatus("आपकी बात लिख दी गई है। अब जवाब तैयार हो रहा है।");
-   routeQuestion();
-  }else{
+  if(activeRecognition===recognition)activeRecognition=null;
+  dictateButton.disabled=false;
+  chatButton.disabled=false;
+  dictateButton.textContent=copy[selectedLocale()].dictate;
+  chatButton.textContent=copy[selectedLocale()].listen;
+  field.value=finalTranscript.trim();
+  if(finalTranscript.trim()){
+   if(autoAnswer){
+    setStatus("आपकी बात लिख दी गई है। अब बिजूका जवाब देगा।");
+    routeQuestion();
+   }else{
+    setStatus("आपकी बात लिख दी गई है। अब ‘"+copy[selectedLocale()].submit+"’ दबाएँ।");
+   }
+  }else if(!hadError){
    field.value="";
    setStatus("कोई साफ़ आवाज़ दर्ज नहीं हुई। माइक दबाकर फिर बोलें।");
   }
  };
- try{recognition.start()}catch(e){setStatus("माइक्रोफ़ोन शुरू नहीं हुआ। पेज रीफ्रेश करके फिर कोशिश करें।")}
-});
+ try{recognition.start()}catch(e){
+  activeRecognition=null;
+  dictateButton.disabled=false;
+  chatButton.disabled=false;
+  dictateButton.textContent=copy[locale].dictate;
+  chatButton.textContent=copy[locale].listen;
+  setStatus("माइक्रोफ़ोन शुरू नहीं हुआ। पेज रीफ्रेश करके फिर कोशिश करें।");
+ }
+}
+document.getElementById('dictate').addEventListener('click',()=>startVoiceInput(false));
+document.getElementById('listen').addEventListener('click',()=>startVoiceInput(true));
+document.getElementById('submit-question').onclick=routeQuestion;
+document.getElementById('question').addEventListener('keydown',e=>{if(e.key==="Enter")routeQuestion()});
 applyLanguage();
 </script>
 </body>
