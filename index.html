@@ -128,22 +128,36 @@ function applyLanguage(){
  if(!copy[lang.value])setStatus("इस भाषा का अनुवाद अभी तैयार नहीं है। हिन्दी या English चुनें। / Translation not ready yet. Choose Hindi or English.");
 }
 function getAdvice(key){const locale=selectedLocale();return (advice[locale]||advice["hi-IN"])[key]||advice[locale].help}
-function speakText(text){
+async function speakText(text){
  lastText=text;lastLocale=selectedLocale();
  if(!('speechSynthesis'in window)||typeof SpeechSynthesisUtterance==='undefined'){setStatus("इस ब्राउज़र में आवाज़ की सुविधा उपलब्ध नहीं है। टेक्स्ट पढ़ सकते हैं।");return}
  const synth=window.speechSynthesis;
  synth.cancel();
- const voices=synth.getVoices();
- let voice=voices.find(v=>v.lang.toLowerCase()===lastLocale.toLowerCase())||voices.find(v=>v.lang.toLowerCase().startsWith(lastLocale.split('-')[0].toLowerCase()));
- let spokenLocale=lastLocale;
+ // Android browsers may return an empty voice list until voiceschanged fires.
+ let voices=synth.getVoices();
+ if(!voices.length){
+   await new Promise(resolve=>{
+     let finished=false;
+     const done=()=>{if(finished)return;finished=true;synth.removeEventListener('voiceschanged',done);resolve()};
+     synth.addEventListener('voiceschanged',done);
+     setTimeout(done,1200);
+   });
+   voices=synth.getVoices();
+ }
+ const locale=lastLocale.toLowerCase();
+ // Chhattisgarhi must use a genuinely tagged Chhattisgarhi voice. Never
+ // silently select Hindi, because that misrepresents the spoken language.
+ let voice=lastLocale==="hne-IN"
+   ? voices.find(v=>v.lang.toLowerCase()==="hne-in" || v.lang.toLowerCase()==="hne")
+   : voices.find(v=>v.lang.toLowerCase()===locale)||voices.find(v=>v.lang.toLowerCase().startsWith(lastLocale.split('-')[0].toLowerCase()));
  if(lastLocale==="hne-IN"&&!voice){
-   setStatus("छत्तीसगढ़ी टेक्स्ट तैयार है, लेकिन इस फोन में छत्तीसगढ़ी बोलने वाली आवाज़ उपलब्ध नहीं मिली। इसलिए गलत हिन्दी आवाज़ नहीं चलाई गई।");
+   setStatus("छत्तीसगढ़ी में जवाब लिखकर तैयार है, लेकिन इस फोन/ब्राउज़र में छत्तीसगढ़ी Text-to-Speech आवाज़ उपलब्ध नहीं है। इसलिए हिंदी आवाज़ नहीं चलाई गई।");
    return;
  }
  const utterance=new SpeechSynthesisUtterance(text);
- utterance.lang=spokenLocale;
+ utterance.lang=lastLocale;
  if(voice)utterance.voice=voice;
- utterance.onstart=()=>{if(lastLocale!=="hne-IN")setStatus("आवाज़ चल रही है…")};
+ utterance.onstart=()=>setStatus(lastLocale==="hne-IN"?"छत्तीसगढ़ी आवाज़ चल रही है…":"आवाज़ चल रही है…");
  utterance.onerror=()=>setStatus("आवाज़ नहीं चल पाई। कृपया फोन की Text-to-speech सेटिंग जाँचें।");
  synth.speak(utterance);
 }
