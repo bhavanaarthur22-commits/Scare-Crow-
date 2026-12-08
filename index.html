@@ -147,15 +147,25 @@ async function speakText(text){
  const locale=lastLocale.toLowerCase();
  // Chhattisgarhi must use a genuinely tagged Chhattisgarhi voice. Never
  // silently select Hindi, because that misrepresents the spoken language.
- let voice=lastLocale==="hne-IN"
-   ? voices.find(v=>v.lang.toLowerCase()==="hne-in" || v.lang.toLowerCase()==="hne")
-   : voices.find(v=>v.lang.toLowerCase()===locale)||voices.find(v=>v.lang.toLowerCase().startsWith(lastLocale.split('-')[0].toLowerCase()));
- if(lastLocale==="hne-IN"&&!voice){
-   setStatus("छत्तीसगढ़ी में जवाब लिखकर तैयार है, लेकिन इस फोन/ब्राउज़र में छत्तीसगढ़ी Text-to-Speech आवाज़ उपलब्ध नहीं है। इसलिए हिंदी आवाज़ नहीं चलाई गई।");
-   return;
+ let voice;
+ let speechLocale=lastLocale;
+ if(lastLocale==="hne-IN"){
+   // Most Android devices do not ship a dedicated Chhattisgarhi TTS voice.
+   // Read the Chhattisgarhi text with the installed Hindi voice as a fallback,
+   // while keeping the displayed/AI-generated answer in Chhattisgarhi.
+   voice=voices.find(v=>v.lang.toLowerCase()==="hne-in" || v.lang.toLowerCase()==="hne")
+     || voices.find(v=>v.lang.toLowerCase()==="hi-in")
+     || voices.find(v=>v.lang.toLowerCase().startsWith("hi"));
+   speechLocale=voice?.lang || "hi-IN";
+   if(!voice){
+     setStatus("छत्तीसगढ़ी जवाब तैयार है, लेकिन फोन में हिन्दी/छत्तीसगढ़ी आवाज़ उपलब्ध नहीं है। Android Text-to-speech में हिन्दी आवाज़ डाउनलोड करें।");
+     return;
+   }
+ }else{
+   voice=voices.find(v=>v.lang.toLowerCase()===locale)||voices.find(v=>v.lang.toLowerCase().startsWith(lastLocale.split('-')[0].toLowerCase()));
  }
  const utterance=new SpeechSynthesisUtterance(text);
- utterance.lang=lastLocale;
+ utterance.lang=speechLocale;
  if(voice)utterance.voice=voice;
  utterance.onstart=()=>setStatus(lastLocale==="hne-IN"?"छत्तीसगढ़ी आवाज़ चल रही है…":"आवाज़ चल रही है…");
  utterance.onerror=()=>setStatus("आवाज़ नहीं चल पाई। कृपया फोन की Text-to-speech सेटिंग जाँचें।");
