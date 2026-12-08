@@ -173,27 +173,57 @@ document.getElementById('voice-enable').addEventListener('click',playWelcomeGree
 lang.addEventListener('input',applyLanguage);
 document.getElementById('speak').onclick=()=>{if(lastText)speakText(lastText);else setStatus(copy[selectedLocale()].empty)};
 document.getElementById('clear').onclick=()=>{lastText="";document.getElementById('title').textContent=copy[selectedLocale()].title;document.getElementById('result').textContent=copy[selectedLocale()].empty};
-function routeQuestion(){
- const q=document.getElementById('question').value.trim().toLowerCase();
- if(!q){setStatus(copy[selectedLocale()].note);return}
- let key="help";
- const patterns=[
-  ["shutdown",/बार.?बार बंद|बंद हो रहा|बंद होथे|अपने आप बंद|अचानक बंद|switch(?:es)? off|turn(?:s)? off|shut(?:s)? down|power off|keeps? restarting|restart(?:s|ing)? repeatedly|फोन बंद|मोबाइल बंद/],
-  ["battery",/battery|बैटरी|बइटरी|चार्ज|charge|गरम होथे|जल्दी उतर/],
-  ["storage",/storage|स्टोरेज|जगह|मेमोरी|memory|space|फोटो भर गे|फाइल|file/],
-  ["slow",/slow|धीमा|धीरे|सुस्त|अटक|hang|लटक|रुक रुक|धीरे चलत|फोन नइ चलत/],
-  ["wifi",/wifi|wi-fi|वाई.?फाई|नेटवर्क|internet|इंटरनेट|नेट नइ|कनेक्शन/],
-  ["security",/virus|वायरस|सुरक्षा|security|सुरक्षित|hack|हैक|मैलवेयर|malware/],
-  ["privacy",/permission|अनुमति|परमिशन|camera|कैमरा|microphone|माइक्रोफोन|location|लोकेशन/],
-  ["scam",/scam|धोखा|ठगी|फ्रॉड|fraud|otp|ओटीपी|upi|यूपीआई|लिंक|link/],
-  ["clean",/clean|सफाई|फाइल हट|delete|डिलीट|कचरा|junk|जंक/]
- ];
- for(const [topic,pattern] of patterns){if(pattern.test(q)){key=topic;break}}
- const item=getAdvice(key);
- document.getElementById('title').textContent=item[0];
- document.getElementById('result').textContent=item[1];
- if(key==="help")setStatus("यह सवाल अभी मेरी मदद-सूची में नहीं है। कृपया सुरक्षा, बैटरी, स्टोरेज, वाई-फ़ाई या ऐप अनुमति के बारे में पूछें।");
- speakText(item[1]);
+async function routeQuestion(){
+ const input=document.getElementById('question');
+ const button=document.getElementById('submit-question');
+ const q=input.value.trim();
+ const locale=selectedLocale();
+ if(!q){setStatus(copy[locale].note);return}
+ if(q.length>700){setStatus("कृपया 700 अक्षरों से छोटा सवाल लिखें। / Please keep your question under 700 characters.");return}
+ button.disabled=true;
+ button.textContent=locale==="en-US"?"Preparing answer…":"जवाब तैयार हो रहा है…";
+ setStatus(locale==="en-US"?"Understanding your question…":"आपकी समस्या समझी जा रही है…");
+ document.getElementById('title').textContent=locale==="en-US"?"BIJUKA is thinking":"बिजूका आपकी बात समझ रहा है";
+ try{
+  const response=await fetch("/api/chat",{
+   method:"POST",
+   headers:{"content-type":"application/json"},
+   body:JSON.stringify({question:q,language:locale})
+  });
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok||!data.answer)throw new Error(data.message||"AI_HELP_UNAVAILABLE");
+  document.getElementById('title').textContent=locale==="en-US"?"Suggested help":"आपके लिए सुझाव";
+  document.getElementById('result').textContent=data.answer;
+  setStatus(locale==="en-US"?"Answer prepared. Please check important information with an official source.":"जवाब तैयार है। जरूरी जानकारी की पुष्टि आधिकारिक स्रोत से करें।");
+  speakText(data.answer);
+ }catch(error){
+  const qLower=q.toLowerCase();
+  let key="help";
+  const patterns=[
+   ["shutdown",/बार.?बार बंद|बंद हो रहा|बंद होथे|अपने आप बंद|अचानक बंद|switch(?:es)? off|turn(?:s)? off|shut(?:s)? down|power off|keeps? restarting|restart(?:s|ing)? repeatedly|फोन बंद|मोबाइल बंद/],
+   ["battery",/battery|बैटरी|बइटरी|चार्ज|charge|गरम होथे|जल्दी उतर/],
+   ["storage",/storage|स्टोरेज|जगह|मेमोरी|memory|space|फोटो भर गे|फाइल|file/],
+   ["slow",/slow|धीमा|धीरे|सुस्त|अटक|hang|लटक|रुक रुक|धीरे चलत|फोन नइ चलत/],
+   ["wifi",/wifi|wi-fi|वाई.?फाई|नेटवर्क|internet|इंटरनेट|नेट नइ|कनेक्शन/],
+   ["security",/virus|वायरस|सुरक्षा|security|सुरक्षित|hack|हैक|मैलवेयर|malware/],
+   ["privacy",/permission|अनुमति|परमिशन|camera|कैमरा|microphone|माइक्रोफोन|location|लोकेशन/],
+   ["scam",/scam|धोखा|ठगी|फ्रॉड|fraud|otp|ओटीपी|upi|यूपीआई|लिंक|link/],
+   ["clean",/clean|सफाई|फाइल हट|delete|डिलीट|कचरा|junk|जंक/]
+  ];
+  for(const [topic,pattern] of patterns){if(pattern.test(qLower)){key=topic;break}}
+  const item=getAdvice(key);
+  document.getElementById('title').textContent=item[0];
+  document.getElementById('result').textContent=item[1];
+  if(key==="help"){
+   setStatus(locale==="en-US"?"The AI help service is not connected yet. Please try again later.":"AI सहायता सेवा अभी जुड़ी नहीं है। कृपया बाद में फिर कोशिश करें।");
+  }else{
+   setStatus(locale==="en-US"?"Showing saved basic guidance because the AI service is not connected.":"AI सेवा उपलब्ध नहीं है, इसलिए अभी सुरक्षित सामान्य जानकारी दिखाई गई है।");
+  }
+  speakText(item[1]);
+ }finally{
+  button.disabled=false;
+  button.textContent=copy[locale].submit;
+ }
 }
 document.getElementById('submit-question').onclick=routeQuestion;
 document.getElementById('question').addEventListener('keydown',e=>{if(e.key==="Enter")routeQuestion()});
