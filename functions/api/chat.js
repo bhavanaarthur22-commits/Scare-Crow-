@@ -23,6 +23,15 @@ function isRomanized(text) {
   return latinCount >= 12 && (devanagariCount === 0 || latinCount > devanagariCount * 0.45);
 }
 
+function isMostlyEnglish(text) {
+  const value = String(text || "")
+    .replace(/https?:\/\/\S+/gi, " ")
+    .replace(/\b(?:Settings|Battery|Wi-Fi|Restart|Storage|Android|Google|Play|Protect|Scan|app|apps|USB|Bluetooth|SIM|OTP|UPI|PIN|RAM|CPU|Hotspot|Forget|Remove)\b/gi, " ");
+  const latinWords = (value.match(/\b[A-Za-z]{2,}\b/g) || []).length;
+  const devanagariCount = (value.match(/\p{Script=Devanagari}/gu) || []).length;
+  return latinWords >= 8 && (devanagariCount === 0 || latinWords > devanagariCount * 0.12);
+}
+
 export async function onRequestPost({ request, env }) {
   const headers = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
   const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers });
@@ -51,6 +60,25 @@ CHARGING SAFETY (MANDATORY): If the user reports charging, battery, charger, cab
     let answer = result?.response || result?.choices?.[0]?.message?.content || result?.result?.response;
     if (!answer) return json({ error: "AI returned an empty answer" }, 502);
     answer = String(answer);
+    if (language === "hi-IN" && isMostlyEnglish(answer)) {
+      const retry = await env.AI.run("@cf/zai-org/glm-4.7-flash", {
+        messages: [
+          { role: "system", content: system + "\nCRITICAL LANGUAGE CORRECTION: The previous answer was rejected because it was mostly English. Rewrite the exact answer entirely in natural, simple Hindi using Devanagari script. English is allowed only for short, unavoidable Android menu labels such as Settings, Wi-Fi, Restart, and Storage. Give only relevant, safe steps. Never mention accessibility shortcuts or unrelated settings unless the user specifically asks about them." },
+          { role: "user", content: question }
+        ],
+        max_tokens: 500,
+        reasoning_effort: "low",
+        chat_template_kwargs: { enable_thinking: false }
+      });
+      const corrected = retry?.response || retry?.choices?.[0]?.message?.content || retry?.result?.response;
+      if (corrected && !isMostlyEnglish(corrected)) {
+        answer = String(corrected);
+      } else if (/wi-?fi|इंटरनेट|नेटवर्क/i.test(question)) {
+        answer = "1. फोन में Wi-Fi बंद करके फिर चालू करें।\n2. फोन और राउटर को एक बार रीस्टार्ट करें। देखें कि दूसरे फोन में भी इंटरनेट चल रहा है या नहीं।\n3. अगर समस्या बनी रहे, तो अपने Wi-Fi नेटवर्क को हटाकर दोबारा जोड़ें। ऐसा तभी करें जब आपको उसका पासवर्ड पता हो।\n\nक्या इसी Wi-Fi से दूसरे फोन में इंटरनेट चल रहा है?";
+      } else {
+        answer = "माफ़ कीजिए, मैं अभी इस सवाल का साफ़ हिन्दी जवाब नहीं दे पाया। कृपया अपनी समस्या थोड़े सरल शब्दों में फिर से लिखें।";
+      }
+    }
     if (language === "hne-IN") {
       if (hasMarathiLeak(answer) || isRomanized(answer) || hasAwkwardChhattisgarhiMix(answer)) {
         const retry = await env.AI.run("@cf/zai-org/glm-4.7-flash", {
