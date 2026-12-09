@@ -45,7 +45,7 @@ export async function onRequestPost({ request, env }) {
   // Serve the focused Chhattisgarhi Wi-Fi guidance before calling the model.
   // This makes the response reliable even when the AI service is unavailable.
   if (language === "hne-IN" && /wi-?fi|वाई-फाई|इंटरनेट|नेटवर्क/i.test(question)) {
-    const answer = "पहिली फोन के Wi-Fi ला बंद करके फेर चालू करव।\\nराउटर ला एक बार बंद करके फेर चालू करव। देखव कि एही Wi-Fi दूसर फोन मं चलत हे के नइ।\\nअगर सिरिफ तुमर फोन मं दिक्कत हे, त Wi-Fi नेटवर्क ला हटाके फेर जोड़व। पासवर्ड पता होही तभे नेटवर्क ला हटावव।";
+    const answer = "पहिली फोन के Wi-Fi ला बंद करके फेर चालू करव।\nराउटर ला एक बार बंद करके फेर चालू करव। देखव कि एही Wi-Fi दूसर फोन मं चलत हे के नइ।\nअगर सिरिफ तुमर फोन मं दिक्कत हे, त Wi-Fi नेटवर्क ला हटाके फेर जोड़व। पासवर्ड पता होही तभे नेटवर्क ला हटावव।";
     return json({ answer });
   }
   const languageName = language === "en-US" ? "English" : language === "hne-IN" ? "Chhattisgarhi (छत्तीसगढ़ी)" : "Hindi";
@@ -96,7 +96,7 @@ CHARGING SAFETY (MANDATORY): If the user reports charging, battery, charger, cab
       if (hasMarathiLeak(answer) || isRomanized(answer) || hasAwkwardChhattisgarhiMix(answer)) {
         const retry = await env.AI.run("@cf/zai-org/glm-4.7-flash", {
           messages: [
-            { role: "system", content: system + "\\nCRITICAL OUTPUT CORRECTION: The previous draft was not acceptable. Rewrite the answer in natural everyday Chhattisgarhi, using Devanagari script only. Do not use Romanized Hindi or Chhattisgarhi. Do not use Marathi. Keep only necessary phone-setting labels in English. Answer the user's exact phone problem; do not switch to another topic. Use short, clear steps and follow every safety rule." },
+            { role: "system", content: system + "\nCRITICAL OUTPUT CORRECTION: The previous draft was not acceptable. Rewrite the answer in natural everyday Chhattisgarhi, using Devanagari script only. Do not use Romanized Hindi or Chhattisgarhi. Do not use Marathi. Keep only necessary phone-setting labels in English. Answer the user's exact phone problem; do not switch to another topic. Use short, clear steps and follow every safety rule." },
             { role: "user", content: question }
           ],
           max_tokens: 500,
