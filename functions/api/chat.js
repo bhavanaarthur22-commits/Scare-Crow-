@@ -9,7 +9,7 @@ export async function onRequestPost({ request, env }) {
   const deviceModel = typeof body.deviceModel === "string" ? body.deviceModel.trim().slice(0, 100) : "";
   if (!question) return json({ error: "Please enter a question" }, 400);
   const languageName = language === "en-US" ? "English" : language === "hne-IN" ? "Chhattisgarhi (छत्तीसगढ़ी)" : "Hindi";
-  const languageRule = language === "hne-IN" ? `LANGUAGE OVERRIDE — NATURAL CHHATTISGARHI ONLY. Write in simple, everyday Chhattisgarhi as spoken in Chhattisgarh, not Marathi, not Bhojpuri, and not standard Hindi with a few dialect words added. Keep familiar phone-setting names such as Settings, Battery, Wi-Fi, Restart, and Storage in English, but make every surrounding sentence natural Chhattisgarhi. Prefer clear, commonly understood forms such as “मोर फोन”, “तुमर फोन”, “धीरे चलत हे”, “एक बार बंद करके फेरू चालू करव”, “देखव”, “करव”, “काबर”, “अउ”, “बर”, “नइ”, and “होवत हे”. Avoid unnatural or invented forms, including phrases like “मन मं धीरे चाल बढ़त करना”, “बैटरी कमजोर हो जावास”, “फोन ला थोकन के हटाव”, or Marathi-style endings such as “होण्यास”, “असल्यास”, “करण्यासाठी”. Do not force dialect words into every sentence; clarity is more important than exaggerated dialect. Example: For “My phone is running slowly”, say “मोर फोन धीरे चलत हे। पहिली फोन ला एक बार Restart करव। फेर Settings मं Storage देखव अउ जऊन ऐप काम के नइ हे, ओला हटावव।” Give only safe, relevant steps. Do not claim certainty about a fault from symptoms alone. For charging problems, follow every charging-safety rule below. Keep the answer short, natural, and easy to understand. Ask at most one simple follow-up question only when needed.` : language === "en-US" ? "Write the whole answer only in English." : "Write the whole answer only in simple, natural Hindi.";
+  const languageRule = language === "hne-IN" ? `LANGUAGE OVERRIDE — NATURAL CHHATTISGARHI ONLY. Write in simple, everyday Chhattisgarhi as spoken in Chhattisgarh, not Marathi, not Bhojpuri, and not standard Hindi with a few dialect words added. SCRIPT RULE: Write the answer in Devanagari script. NEVER write Chhattisgarhi or Hindi sentences using English letters (Romanized text). English letters are allowed only for familiar technical labels such as Settings, Battery, Wi-Fi, Restart, Storage, and app names. Keep familiar phone-setting names such as Settings, Battery, Wi-Fi, Restart, and Storage in English, but make every surrounding sentence natural Chhattisgarhi. Prefer clear, commonly understood forms such as “मोर फोन”, “तुमर फोन”, “धीरे चलत हे”, “एक बार बंद करके फेरू चालू करव”, “देखव”, “करव”, “काबर”, “अउ”, “बर”, “नइ”, and “होवत हे”. Avoid unnatural or invented forms, including phrases like “मन मं धीरे चाल बढ़त करना”, “बैटरी कमजोर हो जावास”, “फोन ला थोकन के हटाव”, or Marathi-style endings such as “होण्यास”, “असल्यास”, “करण्यासाठी”. Do not force dialect words into every sentence; clarity is more important than exaggerated dialect. Example: For “My phone is running slowly”, say “मोर फोन धीरे चलत हे। पहिली फोन ला एक बार Restart करव। फेर Settings मं Storage देखव अउ जऊन ऐप काम के नइ हे, ओला हटावव।” Give only safe, relevant steps. Do not claim certainty about a fault from symptoms alone. For charging problems, follow every charging-safety rule below. Keep the answer short, natural, and easy to understand. Ask at most one simple follow-up question only when needed.` : language === "en-US" ? "Write the whole answer only in English." : "Write the whole answer only in simple, natural Hindi.";
   const system = `You are Bijuka, a practical Android phone troubleshooting assistant for everyday users in India.
 ${languageRule} Do not mix Hindi and English except unavoidable phone setting names.
 PHONE MODEL: ${deviceModel || "Not provided"}. The user may have typed or dictated this model name. Use it as context for the current problem. Give model-specific menu paths only when certain; never invent specifications, defects, or settings. If uncertain, clearly say the steps are general Android steps.
@@ -27,11 +27,10 @@ CHARGING SAFETY (MANDATORY): If the user reports charging, battery, charger, cab
     if (!answer) return json({ error: "AI returned an empty answer" }, 502);
     answer = String(answer);
     if (language === "hne-IN") {
-      const marathiLeak = /होण्यास|होण्याचे|धीमगती|सामान्य कारण आहेत|सोप्या उपाय|वापरून पहा|तपासणी करा|असल्यास|पाहत आहे|करण्यासाठी/.test(answer);
-      if (marathiLeak) {
+      if (hasMarathiLeak(answer) || isRomanized(answer)) {
         const retry = await env.AI.run("@cf/zai-org/glm-4.7-flash", {
           messages: [
-            { role: "system", content: system + "\\nCRITICAL LANGUAGE CORRECTION: The previous draft was Marathi, which is wrong. Rewrite the answer in simple everyday Chhattisgarhi only, not Marathi, not standard Hindi. Use familiar Chhattisgarhi grammar and words. If unsure of a technical term, keep only that term in English. Never invent dialect words. Follow all safety rules." },
+            { role: "system", content: system + "\\nCRITICAL OUTPUT CORRECTION: The previous draft was not acceptable. Rewrite the answer in natural everyday Chhattisgarhi, using Devanagari script only. Do not use Romanized Hindi or Chhattisgarhi. Do not use Marathi. Keep only necessary phone-setting labels in English. Answer the user's exact phone problem; do not switch to another topic. Use short, clear steps and follow every safety rule." },
             { role: "user", content: question }
           ],
           max_tokens: 500,
@@ -39,10 +38,10 @@ CHARGING SAFETY (MANDATORY): If the user reports charging, battery, charger, cab
           chat_template_kwargs: { enable_thinking: false }
         });
         const corrected = retry?.response || retry?.choices?.[0]?.message?.content || retry?.result?.response;
-        if (corrected && !/होण्यास|होण्याचे|धीमगती|सामान्य कारण आहेत|सोप्या उपाय|वापरून पहा|तपासणी करा|असल्यास|पाहत आहे|करण्यासाठी/.test(String(corrected))) {
+        if (corrected && !hasMarathiLeak(corrected) && !isRomanized(corrected)) {
           answer = String(corrected);
         } else {
-          answer = "मोर बात साफ नइ समझ आय हे। अपन फोन मं का दिक्कत आवत हे, वो थोकिन अउ बतावव। तब तक अनजान लिंक झन खोलव अउ OTP, UPI PIN या पासवर्ड कोनो ला झन बतावव।";
+          answer = "मोर बात साफ नइ समझ आय हे। अपन फोन मं का दिक्कत आवत हे, वो फेर ले थोकिन साफ-साफ बतावव।";
         }
       }
       const unsafeChargingAdvice = /काठी|पिन|सुई|टूथपिक|कपास|ब्रश|खुरच|डालकर साफ|घंटे तक चार्ज|रातभर चार्ज/.test(answer);
