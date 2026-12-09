@@ -1,3 +1,18 @@
+// Guard helpers used to keep Chhattisgarhi replies readable and in the expected script.
+function hasMarathiLeak(text) {
+  return /(?:होण्यास|असल्यास|करण्यासाठी|करण्याकरिता|म्हणूनच|तुम्हाला|आहेत|असते|करा\b)/u.test(String(text || ""));
+}
+
+function isRomanized(text) {
+  const value = String(text || "");
+  const devanagariCount = (value.match(/\p{Script=Devanagari}/gu) || []).length;
+  const latinText = value
+    .replace(/https?:\/\/\S+/gi, " ")
+    .replace(/\b(?:Settings|Battery|Wi-Fi|Restart|Storage|Android|Google|Play|Protect|Scan|app|apps|USB|Bluetooth|SIM|OTP|UPI|PIN|RAM|CPU)\b/gi, " ");
+  const latinCount = (latinText.match(/[A-Za-z]/g) || []).length;
+  return latinCount >= 12 && (devanagariCount === 0 || latinCount > devanagariCount * 0.45);
+}
+
 export async function onRequestPost({ request, env }) {
   const headers = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
   const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers });
