@@ -5,7 +5,7 @@ function hasMarathiLeak(text) {
 
 function hasAwkwardChhattisgarhiMix(text) {
   const value = String(text || "");
-  return /(?:Snap\\s*bar|Crash\\s*Fence|short\\s*code|Settings\\s*दस्तावेज|शटऑफ|मोंग से|दस्तावेज सेरक|ऊपर ला.*बटन भें|फोन ला.*सिस्टम फेर चालू|मिलने नई पाव|काबर दिशा नई हे)/iu.test(value);
+  return /(?:Snap\\s*bar|Crash\s*Fence|short\s*code|Settings\\s*दस्तावेज|शटऑफ|मोंग से|दस्तावेज सेरक|ऊपर ला.*बटन भें|फोन ला.*सिस्टम फेर चालू|मिलने नई पाव|काबर दिशा नई हे)/iu.test(value);
 }
 
 function isRomanized(text) {
