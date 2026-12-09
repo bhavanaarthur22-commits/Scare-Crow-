@@ -79,6 +79,13 @@ CHARGING SAFETY (MANDATORY): If the user reports charging, battery, charger, cab
         answer = "माफ़ कीजिए, मैं अभी इस सवाल का साफ़ हिन्दी जवाब नहीं दे पाया। कृपया अपनी समस्या थोड़े सरल शब्दों में फिर से लिखें।";
       }
     }
+    if (language === "hne-IN" && /wi-?fi|इंटरनेट|नेटवर्क/i.test(question)) {
+      const unrelatedWifiAdvice = /Storage|स्टोरेज|ऐप हटाव|app हटाव|फोन धीमा|बैटरी|Bluetooth|ब्लूटूथ/i.test(answer);
+      const hasWifiSteps = /Wi-Fi|वाई-फाई|राउटर|router|पासवर्ड|नेटवर्क|इंटरनेट/i.test(answer);
+      if (unrelatedWifiAdvice || !hasWifiSteps) {
+        answer = "पहिली अपन फोन मं Wi-Fi ला बंद करके फेरू चालू करव।\nदूसर, राउटर ला एक बार बंद करके फेरू चालू करव। देखव कि दूसर फोन मं इंटरनेट चलत हे के नइ।\nतीसर, अगर सिरिफ तुमर फोन मं दिक्कत हे, त Wi-Fi नेटवर्क ला हटाके फेर ले जोड़व। ए काम तभी करव जब पासवर्ड पता हो।\nका एही Wi-Fi दूसर फोन मं चलत हे?";
+      }
+    }
     if (language === "hne-IN") {
       if (hasMarathiLeak(answer) || isRomanized(answer) || hasAwkwardChhattisgarhiMix(answer)) {
         const retry = await env.AI.run("@cf/zai-org/glm-4.7-flash", {
