@@ -3,6 +3,11 @@ function hasMarathiLeak(text) {
   return /(?:होण्यास|असल्यास|करण्यासाठी|करण्याकरिता|म्हणूनच|तुम्हाला|आहेत|असते|करा\b)/u.test(String(text || ""));
 }
 
+function hasAwkwardChhattisgarhiMix(text) {
+  const value = String(text || "");
+  return /(?:Snap\s*bar|Settings\s*दस्तावेज|शटऑफ|मोंग से|दस्तावेज सेरक|ऊपर ला.*बटन भें|फोन ला.*सिस्टम फेर चालू)/iu.test(value);
+}
+
 function isRomanized(text) {
   const value = String(text || "");
   const devanagariCount = (value.match(/\p{Script=Devanagari}/gu) || []).length;
@@ -42,7 +47,7 @@ CHARGING SAFETY (MANDATORY): If the user reports charging, battery, charger, cab
     if (!answer) return json({ error: "AI returned an empty answer" }, 502);
     answer = String(answer);
     if (language === "hne-IN") {
-      if (hasMarathiLeak(answer) || isRomanized(answer)) {
+      if (hasMarathiLeak(answer) || isRomanized(answer) || hasAwkwardChhattisgarhiMix(answer)) {
         const retry = await env.AI.run("@cf/zai-org/glm-4.7-flash", {
           messages: [
             { role: "system", content: system + "\\nCRITICAL OUTPUT CORRECTION: The previous draft was not acceptable. Rewrite the answer in natural everyday Chhattisgarhi, using Devanagari script only. Do not use Romanized Hindi or Chhattisgarhi. Do not use Marathi. Keep only necessary phone-setting labels in English. Answer the user's exact phone problem; do not switch to another topic. Use short, clear steps and follow every safety rule." },
@@ -53,7 +58,7 @@ CHARGING SAFETY (MANDATORY): If the user reports charging, battery, charger, cab
           chat_template_kwargs: { enable_thinking: false }
         });
         const corrected = retry?.response || retry?.choices?.[0]?.message?.content || retry?.result?.response;
-        if (corrected && !hasMarathiLeak(corrected) && !isRomanized(corrected)) {
+        if (corrected && !hasMarathiLeak(corrected) && !isRomanized(corrected) && !hasAwkwardChhattisgarhiMix(corrected)) {
           answer = String(corrected);
         } else {
           answer = "मोर बात साफ नइ समझ आय हे। अपन फोन मं का दिक्कत आवत हे, वो फेर ले थोकिन साफ-साफ बतावव।";
