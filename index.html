@@ -174,7 +174,7 @@ async function speakText(text){
  const utterance=new SpeechSynthesisUtterance(text);
  utterance.lang=speechLocale;
  if(voice)utterance.voice=voice;
- utterance.onstart=()=>setStatus(lastLocale==="hne-IN"?"छत्तीसगढ़ी आवाज़ चल रही है…":"आवाज़ चल रही है…");
+ utterance.onstart=()=>setStatus(lastLocale==="hne-IN" && voice && !/^hne(?:-|$)/i.test(voice.lang)?"छत्तीसगढ़ी पाठ हिन्दी आवाज़ में पढ़ा जा रहा है…":"आवाज़ चल रही है…");
  utterance.onerror=()=>setStatus("आवाज़ नहीं चल पाई। कृपया फोन की Text-to-speech सेटिंग जाँचें।");
  synth.speak(utterance);
 }
