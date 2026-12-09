@@ -109,6 +109,11 @@ CHARGING SAFETY (MANDATORY): If the user reports charging, battery, charger, cab
         answer = "चार्जिंग मं दिक्कत हे त फोन अउ चार्जर ला देखव। टूट-फूट, गरमी, गंध या पानी के निशान दिखय त चार्जिंग बंद करव। सही हालत वाले compatible केबल अउ चार्जर ले थोकिन बेर निगरानी मं जांचव। चार्जिंग पोर्ट मं काठी, पिन या अउ कुछू झन डारव। दिक्कत बने रहय त अधिकृत service centre मं दिखावव।";
       }
     }
+    // Deterministic Chhattisgarhi Wi-Fi response: do not let a malformed model draft
+    // or a later retry overwrite this focused, verified fallback.
+    if (language === "hne-IN" && /wi-?fi|वाई-फाई|इंटरनेट|नेटवर्क/i.test(question)) {
+      answer = "पहिली फोन के Wi-Fi ला बंद करके फेर चालू करव।\nराउटर ला एक बार बंद करके फेर चालू करव। देखव कि एही Wi-Fi दूसर फोन मं चलत हे के नइ।\nअगर सिरिफ तुमर फोन मं दिक्कत हे, त Wi-Fi नेटवर्क ला हटाके फेर जोड़व। पासवर्ड पता होही तभे नेटवर्क ला हटावव।";
+    }
     return json({ answer: answer.slice(0, 4000) });
   } catch (error) {
     console.error("Bijuka Workers AI request failed", error);
