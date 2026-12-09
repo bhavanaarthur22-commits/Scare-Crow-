@@ -101,11 +101,18 @@ clean:["सुरक्षित सफाई","Settings → Storage मं ज�
 help:["मंय मदद करे बर तैयार हंव","ऊपर के विकल्प मं ले एक ठन चुनव या अपन समस्या लिखव।"]
 }};
 const lang=document.getElementById('language'),statusEl=document.getElementById('status');
-let lastText="",lastLocale="hi-IN";
+let lastText="",lastLocale="hi-IN",lastAppliedLocale=lang.value;
 function selectedLocale(){return copy[lang.value]?lang.value:"hi-IN"}
 function setStatus(t){statusEl.textContent=t}
 function applyLanguage(){
  const locale=selectedLocale(),t=copy[locale];
+ if(locale!==lastAppliedLocale){
+  const field=document.getElementById('question');
+  if(field)field.value="";
+  lastText="";
+  if('speechSynthesis'in window)window.speechSynthesis.cancel();
+  lastAppliedLocale=locale;
+ }
  document.documentElement.lang=locale;
  document.getElementById('tagline').textContent=t.tag;
  document.getElementById('welcome').textContent=t.welcome;
