@@ -6,7 +6,7 @@ A mobile-first phone-help website by **Dr. Bhavana Arthur** (GPM, Chhattisgarh, 
 - English and Hindi interface text and guidance.
 - Chhattisgarhi (hne-IN) interface labels and initial help messages.
 - Language-specific speech synthesis where the user's browser/device has a matching voice.
-- The app deliberately does not silently substitute Hindi speech when a Chhattisgarhi voice is unavailable; it shows a clear message instead.
+- If a dedicated Chhattisgarhi voice is unavailable, the app may use an installed Hindi voice to read Chhattisgarhi text and explicitly labels this fallback in the status message.
 - Speech recognition follows the selected supported language when the browser supports it. Otherwise, users can type their question.
 - Topic guidance for security, storage, battery, performance, app permissions, Wi-Fi, scams and safe cleanup.
 - Honest capability notice: this website does not perform a full Android malware scan, read battery health, or delete files/apps.
