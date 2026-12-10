@@ -46,7 +46,7 @@ export async function onRequestPost({ request, env }) {
   // This prevents unsafe or irrelevant guesses such as random button combinations.
   if (/^(?:my )?(?:phone|mobile)(?: is)? (?:not working(?: properly)?|isn't working|doesn't work|has stopped working)[.!? ]*$/iu.test(question) ||
       /^(?:मेरा|मेरा फोन|मोर फोन|फोन) (?:काम नहीं कर रहा(?: है)?|काम नइ करत(?: हे)?|ठीक से काम नहीं कर रहा(?: है)?)[।.!? ]*$/u.test(question) ||
-      /^(?:मोर फोन|फोन) (?:काम नइ करत|ठीक से काम नइ करत)(?: हे)?[।.!? ]*$/u.test(question)) {
+      /^(?:मोर फोन|फोन) (?:काम नइ करत|ठीक से काम नइ करत|ठीक से काम नहीं करत|ठीक से काम नहीं करय)(?: हे)?[।.!? ]*$/u.test(question)) {
     const clarify = {
       "en-US": "I can help. What exactly is happening: will the phone not turn on, is the screen not responding, are calls or internet failing, or is it a charging problem?",
       "hi-IN": "मैं मदद कर सकता हूँ। फोन में ठीक-ठीक क्या समस्या है—फोन चालू नहीं हो रहा, स्क्रीन काम नहीं कर रही, कॉल या इंटरनेट नहीं चल रहा, या चार्जिंग में दिक्कत है?",
