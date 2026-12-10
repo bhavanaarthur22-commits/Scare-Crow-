@@ -9,3 +9,15 @@
 
 /robots.txt
   Content-Type: text/plain; charset=utf-8
+
+/sw.js
+  Cache-Control: no-cache
+  Content-Type: application/javascript; charset=utf-8
+
+/manifest.webmanifest
+  Cache-Control: no-cache
+  Content-Type: application/manifest+json; charset=utf-8
+
+/bijuka-icon.svg
+  Cache-Control: public, max-age=86400
+  Content-Type: image/svg+xml
