@@ -60,7 +60,7 @@ export async function onRequestPost({ request, env }) {
     const slowAnswers = {
       "en-US": "Your phone is running slowly.\n1. Restart the phone.\n2. Open Settings → Storage and check that some space is available. Delete only files you recognize.\n3. Uninstall apps you no longer use and update your apps from Google Play. Avoid unknown cleaner or booster apps.",
       "hi-IN": "आपका फोन धीमा चल रहा है।\n1. फोन को एक बार Restart करें।\n2. Settings → Storage में खाली जगह देखें। केवल वही फ़ाइलें हटाएँ जिन्हें आप पहचानते हैं।\n3. जिन ऐप्स की जरूरत नहीं है, उन्हें हटाएँ और Google Play से ऐप अपडेट करें। अनजान Cleaner या Booster ऐप डाउनलोड न करें।",
-      "hne-IN": "तुमर फोन धीरे चलत हे।\n1. फोन ला एक बार Restart करव।\n2. Settings → Storage मं खाली जगह देखव। सिरिफ ओही फाइल हटावव, जेकर बारे मं तुम जानथव।\n3. जऊन ऐप के जरूरत नइ हे, ओला हटावव अउ Google Play ले ऐप अपडेट करव। अनजान Cleaner या Booster ऐप झन डालव।"
+      "hne-IN": "तुमर फोन धीरे चलत हे।\n1. फोन ला एक बार Restart करव।\n2. Settings → Storage मं खाली जगह देखव। जऊन फाइल के जरूरत नइ हे अउ जेकर पहचान हे, ओही ला हटावव।\n3. जऊन ऐप के जरूरत नइ हे, ओला हटावव अउ Google Play ले ऐप अपडेट करव। अनजान Cleaner या Booster ऐप झन डाउनलोड करव।
     };
     return json({ answer: slowAnswers[language] });
   }
