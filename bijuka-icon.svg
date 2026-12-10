@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#12313b"/>
+<path d="M256 52 410 112v112c0 111-67 184-154 236C169 408 102 335 102 224V112z" fill="#087f8c" stroke="#f4bb43" stroke-width="18"/>
+<circle cx="256" cy="205" r="76" fill="#f4bb43"/>
+<path d="M179 192 123 165l17 54 39 10m154-37 56-27-17 54-39 10" fill="#f4bb43" stroke="#17343b" stroke-width="13" stroke-linejoin="round"/>
+<path d="M218 203h12m52 0h12" stroke="#17343b" stroke-width="16" stroke-linecap="round"/>
+<path d="M228 241q28 24 56 0" fill="none" stroke="#17343b" stroke-width="12" stroke-linecap="round"/>
+<path d="M256 283v83m-58 0h116m-88-10-35 48m100-48 35 48" stroke="#f4bb43" stroke-width="19" stroke-linecap="round"/>
+<text x="256" y="457" font-family="Arial,sans-serif" font-size="43" font-weight="900" text-anchor="middle" fill="#fff">BIJUKA</text>
+</svg>
