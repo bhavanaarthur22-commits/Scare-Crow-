@@ -1,0 +1,28 @@
+{
+  "name": "BIJUKA – SCARE CROW",
+  "short_name": "BIJUKA",
+  "description": "बिजूका — हिन्दी, English और छत्तीसगढ़ी में मोबाइल सहायता साथी।",
+  "lang": "hi",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
+  "background_color": "#f4f8f6",
+  "theme_color": "#12313b",
+  "icons": [
+    {
+      "src": "/bijuka-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": [
+    "utilities",
+    "education"
+  ]
+}
